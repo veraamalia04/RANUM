@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Ranum: a colorful, kid-friendly school app. `backend/` is an ASP.NET Core (.NET 10) Minimal API, `frontend/` is React 19 + TypeScript + Vite. UI text is in Indonesian.
+Ranum: a colorful, kid-friendly school app. `backend/` is an ASP.NET Core (.NET 10) Minimal API, `frontend/` is React 19 + TypeScript + Vite. UI text is Indonesian by default, with an English toggle (`lib/i18n.ts`).
 
 ## Commands
 
@@ -57,7 +57,7 @@ The login page shows one-click demo buttons in dev.
 **Auth and roles:**
 - Cookie auth. The cookie events return 401/403 instead of redirecting.
 - Claims: `NameIdentifier` = user id, `Role` = `Siswa | Guru | Admin`.
-- Guru can create and list only Siswa. Admin can create Guru or Siswa and lists everyone. No one can create an Admin through the API; admins come only from `Seed:Accounts`, and startup throws if no admin exists.
+- Guru can create, list, edit and delete only Siswa. Admin can do that for Guru and Siswa, and lists everyone. Editing (`PUT /api/users/{id}`, `pages/users/UserActions`) changes username, kelas and optionally the password, never the role. Deleting cascades everything the user owns (a guru's challenges take their submissions along); `ChallengeDraft` has no FK, so `UsersHandler.Delete` removes drafts itself. No one can create an Admin through the API; admins come only from `Seed:Accounts`, and startup throws if no admin exists.
 - A Siswa has a `Kelas` (int 1–12).
 - Users cannot change their own username or kelas.
 
@@ -111,6 +111,7 @@ The login page shows one-click demo buttons in dev.
     - `useAction()` returns `{ status, error, run }` for submits.
   - `router.ts`: a tiny hash router plus `navigate()`.
   - `challenge.ts`, `moods.ts`, `dates.ts`, `image.ts`.
+  - `i18n.ts`: UI language (ID/EN, switched by `components/LangToggle`, saved in localStorage, page reloads). Wrap every UI string in `t('Indonesian text', { vars })` and add its English to `EN` there; `t()` only accepts existing keys, so `npm run build` catches a missing one. Backend error messages go through `translateError` in `api.ts`. User content (karya, comments, challenge text) is never translated.
 - `components/`: reusable UI. Use these instead of hand-rolling markup:
   - `Field` (label + control, optional `inputIcon`), `SubmitButton` (renders `useAction` status), `ErrorText`, `Loader`, `EmptyState`, `Segmented`, `BackLink`, `CategoryChips` (multi-select category toggles; `big` = round "Temukan Bakatmu" style), `Footer`, `Decorations`, `MascotLayout`.
   - `Backdrop` (the fixed sky/hills scenery behind every signed-in page and the login page, rendered once in `App`), `Mascot` (hops, jumps with a note when clicked), `Sprinkles` (twinkling stars/hearts/flowers at given positions).

@@ -13,6 +13,8 @@ import { Input } from '../components/ui/input'
 import { NativeSelect, NativeSelectOption } from '../components/ui/native-select'
 import { api, KELAS, type User } from '../lib/api'
 import { useAction, useFetch } from '../lib/hooks'
+import { t } from '../lib/i18n'
+import UserActions from './users/UserActions'
 
 type NewRole = 'Siswa' | 'Guru'
 
@@ -49,13 +51,13 @@ export default function UsersPage({ me }: { me: User }) {
   return (
     <div className="grid items-start gap-6 md:grid-cols-[320px_1fr]">
       <Card className="md:sticky md:top-20">
-        <CardHeader><CardTitle className="flex items-center gap-2"><UserPlus size={16} aria-hidden /> Buat akun baru</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2"><UserPlus size={16} aria-hidden /> {t('Buat akun baru')}</CardTitle></CardHeader>
         <CardContent>
           <form className="grid gap-4" onSubmit={submit}>
             {me.role === 'Admin' && (
               <Segmented label="Role" value={role} onChange={setRole} options={[
-                { value: 'Siswa', label: 'Siswa', icon: GraduationCap },
-                { value: 'Guru', label: 'Guru', icon: Star },
+                { value: 'Siswa', label: t('Siswa'), icon: GraduationCap },
+                { value: 'Guru', label: t('Guru'), icon: Star },
               ]} />
             )}
             <Field label="Username" inputIcon={UserIcon}>
@@ -65,15 +67,15 @@ export default function UsersPage({ me }: { me: User }) {
               <Input name="password" type="password" required minLength={6} autoComplete="new-password" />
             </Field>
             {role === 'Siswa' && (
-              <Field label="Kelas" inputIcon={GraduationCap}>
+              <Field label={t('Kelas')} inputIcon={GraduationCap}>
                 <NativeSelect name="kelas" required defaultValue="" className="w-full">
-                  <NativeSelectOption value="" disabled>Pilih kelas</NativeSelectOption>
-                  {KELAS.map((k) => <NativeSelectOption key={k} value={k}>Kelas {k}</NativeSelectOption>)}
+                  <NativeSelectOption value="" disabled>{t('Pilih kelas')}</NativeSelectOption>
+                  {KELAS.map((k) => <NativeSelectOption key={k} value={k}>{t('Kelas {k}', { k })}</NativeSelectOption>)}
                 </NativeSelect>
               </Field>
             )}
             <ErrorText error={error} />
-            <SubmitButton status={status} icon={UserPlus} big doneLabel="Akun dibuat!">Buat akun {role.toLowerCase()}</SubmitButton>
+            <SubmitButton status={status} icon={UserPlus} big doneLabel={t('Akun dibuat!')}>{t('Buat akun {role}', { role: t(role).toLowerCase() })}</SubmitButton>
           </form>
         </CardContent>
       </Card>
@@ -81,11 +83,11 @@ export default function UsersPage({ me }: { me: User }) {
       <section className="grid gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
-            {me.role === 'Admin' ? 'Semua akun' : 'Daftar siswa'} {users && <Badge variant="secondary">{users.length}</Badge>}
+            {me.role === 'Admin' ? t('Semua akun') : t('Daftar siswa')} {users && <Badge variant="secondary">{users.length}</Badge>}
           </h1>
           <div className="relative w-full sm:w-64">
             <Search size={16} className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground" aria-hidden />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari nama / kelas" aria-label="Cari" className="pl-8" />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Cari nama / kelas')} aria-label={t('Cari')} className="pl-8" />
           </div>
         </div>
         <ErrorText error={loadError} />
@@ -98,9 +100,11 @@ export default function UsersPage({ me }: { me: User }) {
                   <p className="font-medium">{u.username}</p>
                   <RoleChip user={u} />
                 </div>
+                {/* Same rule as the API: Admin manages Guru and Siswa, Guru only Siswa */}
+                {(me.role === 'Admin' ? u.role !== 'Admin' : u.role === 'Siswa') && <UserActions user={u} onChange={reload} />}
               </li>
             ))}
-            {shown.length === 0 && <li className="flex items-center gap-2 text-sm text-muted-foreground"><Sprout size={16} aria-hidden /> Belum ada akun di sini</li>}
+            {shown.length === 0 && <li className="flex items-center gap-2 text-sm text-muted-foreground"><Sprout size={16} aria-hidden /> {t('Belum ada akun di sini')}</li>}
           </ul>
         )}
       </section>

@@ -10,6 +10,7 @@ import { LETTERS, type ChallengeDetail, type Question } from '../../lib/challeng
 import { useAction } from '../../lib/hooks'
 import QuestionCard from './QuestionCard'
 import { choiceClass } from './choice'
+import { t, LOCALE } from '../../lib/i18n'
 
 type Draft = { choiceIndex?: number; text?: string; imageUrl?: string }
 // GET /challenges/:id/draft; unanswered fields come back as null
@@ -60,8 +61,8 @@ export default function AnswerForm({ challenge, onSubmitted }: { challenge: Chal
 
   async function submit(e: FormEvent) {
     e.preventDefault()
-    if (done < total) return setError(`Masih ada ${total - done} soal yang belum dijawab`)
-    if (!confirm('Kumpulkan jawaban? Setelah dikumpulkan, jawaban tidak bisa diubah lagi.')) return
+    if (done < total) return setError(t('Masih ada {n} soal yang belum dijawab', { n: total - done }))
+    if (!confirm(t('Kumpulkan jawaban? Setelah dikumpulkan, jawaban tidak bisa diubah lagi.'))) return
     const sent = await run(() => api(`/challenges/${challenge.id}/submissions`, 'POST', {
       answers: challenge.questions.map((q) => ({ questionId: q.id, ...answers[q.id] })),
     }))
@@ -72,8 +73,8 @@ export default function AnswerForm({ challenge, onSubmitted }: { challenge: Chal
     <form onSubmit={submit} className="grid gap-4">
       <div className="sticky top-16 z-10 grid gap-1 bg-background/95 py-3">
         <Progress value={(done / total) * 100}>
-          <ProgressLabel>Progres</ProgressLabel>
-          <ProgressValue>{() => `${done}/${total} terjawab`}</ProgressValue>
+          <ProgressLabel>{t('Progres')}</ProgressLabel>
+          <ProgressValue>{() => t('{done}/{total} terjawab', { done, total })}</ProgressValue>
         </Progress>
         <SaveStatus save={save} />
       </div>
@@ -81,7 +82,7 @@ export default function AnswerForm({ challenge, onSubmitted }: { challenge: Chal
       {challenge.questions.map((q, i) => (
         <QuestionCard key={q.id} q={q} index={i} done={isAnswered(q, answers[q.id])}>
           {q.type === 'PilihanGanda' && (
-            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={`Jawaban soal ${i + 1}`}>
+            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={t('Jawaban soal {n}', { n: i + 1 })}>
               {q.options.map((o, oi) => (
                 <button key={oi} type="button" role="radio" aria-checked={answers[q.id]?.choiceIndex === oi}
                   className={choiceClass(answers[q.id]?.choiceIndex === oi ? 'selected' : null)} onClick={() => set(q.id, { choiceIndex: oi })}>
@@ -91,23 +92,23 @@ export default function AnswerForm({ challenge, onSubmitted }: { challenge: Chal
             </div>
           )}
           {q.type === 'Essay' && (
-            <Textarea rows={4} maxLength={2000} value={answers[q.id]?.text ?? ''} aria-label={`Jawaban soal ${i + 1}`}
-              placeholder="Tulis jawabanmu di sini..." onChange={(e) => set(q.id, { text: e.target.value })} />
+            <Textarea rows={4} maxLength={2000} value={answers[q.id]?.text ?? ''} aria-label={t('Jawaban soal {n}', { n: i + 1 })}
+              placeholder={t('Tulis jawabanmu di sini...')} onChange={(e) => set(q.id, { text: e.target.value })} />
           )}
           {q.type === 'Menggambar' && <DrawingInput value={answers[q.id]?.imageUrl} onChange={(imageUrl) => set(q.id, { imageUrl })} />}
         </QuestionCard>
       ))}
 
       <ErrorText error={error} />
-      <SubmitButton status={status} icon={Send} big doneLabel="Terkirim!">Kumpulkan jawaban</SubmitButton>
+      <SubmitButton status={status} icon={Send} big doneLabel={t('Terkirim!')}>{t('Kumpulkan jawaban')}</SubmitButton>
     </form>
   )
 }
 
 function SaveStatus({ save }: { save: SaveState }) {
-  if (save.state === 'idle') return <p className="text-xs text-muted-foreground">Jawabanmu tersimpan otomatis saat kamu mengisi.</p>
-  if (save.state === 'saving') return <p className="flex items-center gap-1 text-xs text-muted-foreground"><LoaderCircle size={12} className="animate-spin" aria-hidden /> Menyimpan…</p>
-  if (save.state === 'error') return <p role="alert" className="flex items-center gap-1 text-xs font-semibold text-destructive"><CloudAlert size={12} aria-hidden /> Belum tersimpan, cek koneksimu</p>
-  const time = save.at.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
-  return <p className="flex items-center gap-1 text-xs text-muted-foreground" aria-live="polite"><CloudCheck size={12} aria-hidden /> Tersimpan otomatis {time}</p>
+  if (save.state === 'idle') return <p className="text-xs text-muted-foreground">{t('Jawabanmu tersimpan otomatis saat kamu mengisi.')}</p>
+  if (save.state === 'saving') return <p className="flex items-center gap-1 text-xs text-muted-foreground"><LoaderCircle size={12} className="animate-spin" aria-hidden /> {t('Menyimpan…')}</p>
+  if (save.state === 'error') return <p role="alert" className="flex items-center gap-1 text-xs font-semibold text-destructive"><CloudAlert size={12} aria-hidden /> {t('Belum tersimpan, cek koneksimu')}</p>
+  const time = save.at.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' })
+  return <p className="flex items-center gap-1 text-xs text-muted-foreground" aria-live="polite"><CloudCheck size={12} aria-hidden /> {t('Tersimpan otomatis {time}', { time })}</p>
 }

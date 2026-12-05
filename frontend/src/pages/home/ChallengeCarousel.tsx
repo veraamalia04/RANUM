@@ -10,6 +10,7 @@ import { posterSrc, QUESTION_TYPES, type ChallengeSummary } from '../../lib/chal
 import { formatDate } from '../../lib/dates'
 import { navigate } from '../../lib/router'
 import { cn } from '../../lib/utils'
+import { t } from '../../lib/i18n'
 
 // Card tints for challenges without a category, cycling like the design
 const TINTS = ['bg-peach/25', 'bg-mint', 'bg-blush/30']
@@ -40,7 +41,7 @@ export default function ChallengeCarousel({ challenges }: { challenges: Challeng
 
   return (
     <div className="relative grid gap-3">
-      <ul ref={list} onScroll={measure} aria-label="Tantangan baru"
+      <ul ref={list} onScroll={measure} aria-label={t('Tantangan baru')}
         className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 py-2 [scrollbar-width:none]">
         {challenges.map((c, i) => {
           const category = c.categories.length ? CATEGORIES[c.categories[0]] : null
@@ -73,7 +74,7 @@ export default function ChallengeCarousel({ challenges }: { challenges: Challeng
                 <h3 className="text-lg leading-tight font-bold">{c.title}</h3>
                 {c.description && <p className="line-clamp-2 text-sm text-muted-foreground">{c.description}</p>}
                 <Button variant="sun" size="sm" className="mt-auto self-start" onClick={() => setOpen(c)}>
-                  Mulai Sekarang <ArrowRight aria-hidden />
+                  {t('Mulai Sekarang')} <ArrowRight aria-hidden />
                 </Button>
               </div>
             </li>
@@ -83,8 +84,8 @@ export default function ChallengeCarousel({ challenges }: { challenges: Challeng
 
       {pages > 1 && (
         <>
-          <Button variant="outline" size="icon" className="absolute top-16 -left-3 hidden shadow-md sm:inline-flex" onClick={() => scroll(-1)} aria-label="Tantangan sebelumnya"><ChevronLeft /></Button>
-          <Button variant="outline" size="icon" className="absolute top-16 -right-3 hidden shadow-md sm:inline-flex" onClick={() => scroll(1)} aria-label="Tantangan berikutnya"><ChevronRight /></Button>
+          <Button variant="outline" size="icon" className="absolute top-16 -left-3 hidden shadow-md sm:inline-flex" onClick={() => scroll(-1)} aria-label={t('Tantangan sebelumnya')}><ChevronLeft /></Button>
+          <Button variant="outline" size="icon" className="absolute top-16 -right-3 hidden shadow-md sm:inline-flex" onClick={() => scroll(1)} aria-label={t('Tantangan berikutnya')}><ChevronRight /></Button>
           <div className="flex justify-center gap-1.5" aria-hidden>
             {Array.from({ length: pages }, (_, i) => (
               <span key={i} className={cn('size-2 rounded-full bg-primary/20 transition-all', i === page && 'w-5 bg-primary')} />
@@ -103,13 +104,13 @@ export default function ChallengeCarousel({ challenges }: { challenges: Challeng
                 <DialogTitle className="text-2xl font-bold">{open.title}</DialogTitle>
                 <div className="flex flex-wrap gap-1.5">
                   {open.categories.map((x) => <Badge key={x}>{CATEGORIES[x].label}</Badge>)}
-                  <Badge variant="outline">{open.questionCount} soal</Badge>
+                  <Badge variant="outline">{t('{n} soal', { n: open.questionCount })}</Badge>
                   {open.types.map((t) => <Badge key={t} variant="outline">{QUESTION_TYPES[t].label}</Badge>)}
                 </div>
-                <DialogDescription className="whitespace-pre-line">{open.description || 'Tidak ada deskripsi.'}</DialogDescription>
+                <DialogDescription className="whitespace-pre-line">{open.description || t('Tidak ada deskripsi.')}</DialogDescription>
                 <dl className="grid grid-cols-2 gap-2 text-sm">
-                  <Info label="Guru">{open.createdBy}</Info>
-                  <Info label="Dibuat">{formatDate(open.createdAt.slice(0, 10))}</Info>
+                  <Info label={t('Guru')}>{open.createdBy}</Info>
+                  <Info label={t('Dibuat')}>{formatDate(open.createdAt.slice(0, 10))}</Info>
                 </dl>
                 <AcceptButton id={open.id} onAccepted={() => navigate(`/challenges/${open.id}`)} />
               </div>

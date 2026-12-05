@@ -7,6 +7,7 @@ import { Textarea } from '../../components/ui/textarea'
 import { LETTERS, type QuestionType } from '../../lib/challenge'
 import { cn } from '../../lib/utils'
 import QuestionHead from './QuestionHead'
+import { t } from '../../lib/i18n'
 
 export type QuestionDraft = { key: number; type: QuestionType; text: string; options: string[]; correctIndex: number }
 
@@ -31,28 +32,28 @@ export default function QuestionEditor({ q, index, onChange, onRemove }: {
         <CardContent className="grid gap-4">
           <QuestionHead type={q.type} number={index + 1}>
             <Button type="button" variant="ghost" size="icon-sm" className="ml-auto text-muted-foreground hover:text-destructive"
-              onClick={onRemove} aria-label={`Hapus soal ${index + 1}`} title="Hapus soal">
+              onClick={onRemove} aria-label={t('Hapus soal {n}', { n: index + 1 })} title={t('Hapus soal')}>
               <Trash2 />
             </Button>
           </QuestionHead>
 
-          <Field label={q.type === 'Menggambar' ? 'Perintah menggambar' : 'Pertanyaan'}>
+          <Field label={q.type === 'Menggambar' ? t('Perintah menggambar') : t('Pertanyaan')}>
             <Textarea value={q.text} onChange={(e) => onChange({ text: e.target.value })} required maxLength={1000} rows={2}
-              placeholder={q.type === 'Menggambar' ? 'mis. Gambarlah hewan peliharaan impianmu!' : 'Tulis pertanyaannya di sini'} />
+              placeholder={q.type === 'Menggambar' ? t('mis. Gambarlah hewan peliharaan impianmu!') : t('Tulis pertanyaannya di sini')} />
           </Field>
 
           {q.type === 'PilihanGanda' ? (
             <fieldset className="grid gap-2">
-              <legend className="mb-1.5 text-sm font-medium">Pilihan jawaban <span className="font-normal text-muted-foreground">(pilih lingkaran di jawaban yang benar)</span></legend>
+              <legend className="mb-1.5 text-sm font-medium">{t('Pilihan jawaban')} <span className="font-normal text-muted-foreground">{t('(pilih lingkaran di jawaban yang benar)')}</span></legend>
               {q.options.map((o, i) => (
                 <div key={i} className={cn('flex items-center gap-2 rounded-lg border p-1.5 pl-2.5', q.correctIndex === i && 'border-green-500 bg-green-50')}>
                   <input type="radio" name={`correct-${q.key}`} checked={q.correctIndex === i} className="size-4 accent-green-600"
-                    onChange={() => onChange({ correctIndex: i })} aria-label={`Pilihan ${LETTERS[i]} jawaban benar`} />
+                    onChange={() => onChange({ correctIndex: i })} aria-label={t('Pilihan {l} jawaban benar', { l: LETTERS[i] })} />
                   <span className="w-4 text-sm font-semibold text-muted-foreground">{LETTERS[i]}</span>
-                  <Input value={o} required maxLength={200} aria-label={`Pilihan ${LETTERS[i]}`} placeholder={`Pilihan ${LETTERS[i]}`}
+                  <Input value={o} required maxLength={200} aria-label={t('Pilihan {l}', { l: LETTERS[i] })} placeholder={t('Pilihan {l}', { l: LETTERS[i] })}
                     className="border-0 bg-transparent shadow-none focus-visible:ring-0" onChange={(e) => setOption(i, e.target.value)} />
                   {q.options.length > 2 && (
-                    <Button type="button" variant="ghost" size="icon-sm" onClick={() => removeOption(i)} aria-label={`Hapus pilihan ${LETTERS[i]}`}>
+                    <Button type="button" variant="ghost" size="icon-sm" onClick={() => removeOption(i)} aria-label={t('Hapus pilihan {l}', { l: LETTERS[i] })}>
                       <X />
                     </Button>
                   )}
@@ -60,13 +61,13 @@ export default function QuestionEditor({ q, index, onChange, onRemove }: {
               ))}
               {q.options.length < LETTERS.length && (
                 <Button type="button" variant="ghost" size="sm" className="justify-self-start" onClick={() => onChange({ options: [...q.options, ''] })}>
-                  <Plus aria-hidden /> Tambah pilihan
+                  <Plus aria-hidden /> {t('Tambah pilihan')}
                 </Button>
               )}
             </fieldset>
           ) : (
             <p className="text-sm text-muted-foreground">
-              {q.type === 'Essay' ? 'Siswa menulis jawabannya' : 'Siswa menggambar langsung atau upload foto gambarnya'}, lalu kamu memberi nilai 1–100.
+              {q.type === 'Essay' ? t('Siswa menulis jawabannya') : t('Siswa menggambar langsung atau upload foto gambarnya')}{t(', lalu kamu memberi nilai 1–100.')}
             </p>
           )}
         </CardContent>

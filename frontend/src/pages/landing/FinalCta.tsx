@@ -3,6 +3,7 @@ import { Balloon, Bush, Butterfly, DoodleArrow, Flower, Hills, Leaf, Rainbow, Sp
 import { buttonVariants } from '../../components/ui/button'
 import Mascot from '../../components/Mascot'
 import Sprinkles from '../../components/Sprinkles'
+import { t } from '../../lib/i18n'
 
 // Yellow wavy band closing the page: orange mascot on the left, "You can do it!" note on the right
 export default function FinalCta() {
@@ -27,15 +28,15 @@ export default function FinalCta() {
           ['star', 'top-4 left-[10%] size-5'], ['heart', 'top-20 right-[34%] size-5'], ['note', 'bottom-16 left-[20%] size-6'],
           ['bluestar', 'top-8 right-[6%] size-5'], ['pinkflower', 'bottom-20 left-[40%] size-5'],
         ]} />
-        <Mascot src="/images/mascots/4.png" say="Kamu pasti bisa!" className="left-2 w-28 sm:left-[6%] sm:w-48" />
+        <Mascot src="/images/mascots/4.png" say={t('Kamu pasti bisa!')} className="left-2 w-28 sm:left-[6%] sm:w-48" />
         <div className="mx-auto grid max-w-xl justify-items-center gap-4 text-center">
-          <h2 id="cta-title" className="text-3xl font-extrabold sm:text-4xl">Ready to Grow Into Yourself?</h2>
-          <p>Your talents don't have to look like anyone else's.</p>
+          <h2 id="cta-title" className="text-3xl font-extrabold sm:text-4xl">{t('Siap Tumbuh Menjadi Dirimu Sendiri?')}</h2>
+          <p>{t('Bakatmu tidak harus sama dengan bakat orang lain.')}</p>
           <a href="#/login" className={buttonVariants({ size: 'lg', className: 'h-12 px-6 text-base' })}>
-            Start Exploring <ArrowRight aria-hidden />
+            {t('Mulai Menjelajah')} <ArrowRight aria-hidden />
           </a>
         </div>
-        <p className="absolute top-6 right-4 hidden rotate-[-12deg] font-hand text-2xl font-bold sm:block md:right-[10%]">You can do it! ♡</p>
+        <p className="absolute top-6 right-4 hidden rotate-[-12deg] font-hand text-2xl font-bold sm:block md:right-[10%]">{t('Kamu pasti bisa! ♡')}</p>
         <DoodleArrow className="absolute top-16 right-[16%] hidden w-12 rotate-[130deg] text-primary md:block" />
       </div>
     </section>

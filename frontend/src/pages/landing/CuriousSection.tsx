@@ -4,12 +4,13 @@ import { cn } from '../../lib/utils'
 import { curiosityCategories, paperCard } from './data'
 import Mascot from '../../components/Mascot'
 import Sprinkles from '../../components/Sprinkles'
+import { t } from '../../lib/i18n'
 
 // "What Are You Curious About?" (Explore), with the mascot peeking in
 export default function CuriousSection() {
   return (
     <section id="explore" aria-labelledby="explore-title" className={cn(paperCard, 'relative px-4 py-12')}>
-      <Mascot src={MAIN_MASCOT} say="Pilih satu!" className="top-[-4.5rem] bottom-auto right-[6%] hidden w-32 sm:block" delay={0.6} />
+      <Mascot src={MAIN_MASCOT} say={t('Pilih satu!')} className="top-[-4.5rem] bottom-auto right-[6%] hidden w-32 sm:block" delay={0.6} />
       <Flower className="absolute top-8 left-[6%] hidden size-10 text-sky sm:block" />
       <Leaf className="absolute top-10 left-[22%] hidden size-8 text-primary/50 sm:block" />
       <Sparkle className="absolute bottom-10 left-3 size-8 text-sun" />
@@ -20,8 +21,8 @@ export default function CuriousSection() {
       ]} />
       <div className="mx-auto grid max-w-6xl gap-8">
         <div className="grid gap-2 text-center">
-          <h2 id="explore-title" className="text-3xl font-extrabold sm:text-4xl">What Are You Curious About?</h2>
-          <p>Pilih minatmu, temukan duniamu!</p>
+          <h2 id="explore-title" className="text-3xl font-extrabold sm:text-4xl">{t('Kamu Penasaran tentang Apa?')}</h2>
+          <p>{t('Pilih minatmu, temukan duniamu!')}</p>
         </div>
         {/* Mobile: horizontal scroll; tablet: 2 columns; desktop: one row of 5 */}
         <ul className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-5">

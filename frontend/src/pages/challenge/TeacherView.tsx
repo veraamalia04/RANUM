@@ -9,6 +9,7 @@ import { useFetch } from '../../lib/hooks'
 import { cn } from '../../lib/utils'
 import AnswerReview from './AnswerReview'
 import GradeForm from './GradeForm'
+import { t } from '../../lib/i18n'
 
 // Guru/Admin view: every student's submission (expand to grade) and the answer key
 export default function TeacherView({ challenge, canGrade }: { challenge: ChallengeDetail; canGrade: boolean }) {
@@ -17,9 +18,9 @@ export default function TeacherView({ challenge, canGrade }: { challenge: Challe
 
   return (
     <>
-      <h2 className="mt-2 flex items-center gap-2 text-lg font-semibold">Jawaban siswa {submissions && <Badge variant="secondary">{submissions.length}</Badge>}</h2>
+      <h2 className="mt-2 flex items-center gap-2 text-lg font-semibold">{t('Jawaban siswa')} {submissions && <Badge variant="secondary">{submissions.length}</Badge>}</h2>
       {!submissions ? <Loader /> : submissions.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">Belum ada siswa yang mengumpulkan.</p>
+        <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">{t('Belum ada siswa yang mengumpulkan.')}</p>
       ) : (
         <ul className="divide-y rounded-xl border bg-card">
           {submissions.map((s) => (
@@ -28,7 +29,7 @@ export default function TeacherView({ challenge, canGrade }: { challenge: Challe
                 onClick={() => setOpen(open === s.id ? null : s.id)}>
                 <Avatar user={{ id: s.studentId, username: s.studentName, avatar: s.studentAvatar, mood: null }} size={36} />
                 <span className="mr-auto font-medium">{s.studentName}</span>
-                {s.score !== null ? <ScoreBadge score={s.score} /> : <Badge>Perlu dinilai</Badge>}
+                {s.score !== null ? <ScoreBadge score={s.score} /> : <Badge>{t('Perlu dinilai')}</Badge>}
                 <ChevronDown size={18} className={cn('text-muted-foreground transition-transform', open === s.id && 'rotate-180')} aria-hidden />
               </button>
               {open === s.id && (
@@ -41,7 +42,7 @@ export default function TeacherView({ challenge, canGrade }: { challenge: Challe
         </ul>
       )}
 
-      <h2 className="mt-2 text-lg font-semibold">Soal &amp; kunci jawaban</h2>
+      <h2 className="mt-2 text-lg font-semibold">{t('Soal & kunci jawaban')}</h2>
       <AnswerReview questions={challenge.questions} />
     </>
   )

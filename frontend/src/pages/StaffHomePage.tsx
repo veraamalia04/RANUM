@@ -11,6 +11,7 @@ import { kelasLabel, type ChallengeSummary } from '../lib/challenge'
 import { useFetch } from '../lib/hooks'
 import { cn } from '../lib/utils'
 import { Hero } from './HomePage'
+import { t } from '../lib/i18n'
 
 // Cream card each section sits in, like on the Siswa Beranda
 const card = 'relative rounded-[2rem] bg-background/95 p-5 shadow-sm sm:p-6'
@@ -31,27 +32,27 @@ export default function StaffHomePage({ me }: { me: User }) {
   return (
     <div className="grid gap-6">
       <Hero name={me.username}>
-        <p className="-rotate-1 font-heading text-xl font-bold sm:text-2xl">Siap menyemangati murid-murid hari ini?</p>
-        <p className="font-hand text-xl font-bold text-primary/80">Satu tantangan kecil bisa membuka bakat besar.</p>
+        <p className="-rotate-1 font-heading text-xl font-bold sm:text-2xl">{t('Siap menyemangati murid-murid hari ini?')}</p>
+        <p className="font-hand text-xl font-bold text-primary/80">{t('Satu tantangan kecil bisa membuka bakat besar.')}</p>
         <div className="mt-2 flex flex-wrap gap-2">
-          <a href="#/challenges/new" className={buttonVariants({ className: 'shadow-sm' })}><Plus aria-hidden /> Buat tantangan</a>
-          <a href="#/users" className={buttonVariants({ variant: 'sun', className: 'shadow-sm' })}><Users aria-hidden /> Kelola akun</a>
-          <a href="#/jelajah" className={buttonVariants({ variant: 'outline', className: 'bg-card/80 shadow-sm' })}><Compass aria-hidden /> Jelajah</a>
+          <a href="#/challenges/new" className={buttonVariants({ className: 'shadow-sm' })}><Plus aria-hidden /> {t('Buat tantangan')}</a>
+          <a href="#/users" className={buttonVariants({ variant: 'sun', className: 'shadow-sm' })}><Users aria-hidden /> {t('Kelola akun')}</a>
+          <a href="#/jelajah" className={buttonVariants({ variant: 'outline', className: 'bg-card/80 shadow-sm' })}><Compass aria-hidden /> {t('Jelajah')}</a>
         </div>
       </Hero>
 
       <ErrorText error={error} />
-      <ul aria-label="Ringkasan" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat icon={Trophy} value={mine?.length} label={isAdmin ? 'tantangan' : 'tantangan buatanku'} className="bg-sun/60" iconClass="fill-sun text-[#e9a800]" />
-        <Stat icon={Inbox} value={sum('submissionCount')} label="jawaban masuk" className="bg-sky/50" iconClass="fill-sky text-[#4a8fd6]" />
-        <Stat icon={Hourglass} value={sum('pendingCount')} label="menunggu dinilai" className="bg-blush/45" iconClass="fill-blush text-[#e8667f]" />
-        <Stat icon={GraduationCap} value={students?.length} label="siswa" className="bg-mint" iconClass="fill-[#7cc46b] text-primary" />
+      <ul aria-label={t('Ringkasan')} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat icon={Trophy} value={mine?.length} label={isAdmin ? t('tantangan') : t('tantangan buatanku')} className="bg-sun/60" iconClass="fill-sun text-[#e9a800]" />
+        <Stat icon={Inbox} value={sum('submissionCount')} label={t('jawaban masuk')} className="bg-sky/50" iconClass="fill-sky text-[#4a8fd6]" />
+        <Stat icon={Hourglass} value={sum('pendingCount')} label={t('menunggu dinilai')} className="bg-blush/45" iconClass="fill-blush text-[#e8667f]" />
+        <Stat icon={GraduationCap} value={students?.length} label={t('siswa')} className="bg-mint" iconClass="fill-[#7cc46b] text-primary" />
       </ul>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section id="perlu-dinilai" title="Perlu Dinilai" sprinkles={[['star', 'top-6 right-[30%] size-5'], ['heart', 'bottom-4 right-6 size-5']]}>
+        <Section id="perlu-dinilai" title={t('Perlu Dinilai')} sprinkles={[['star', 'top-6 right-[30%] size-5'], ['heart', 'bottom-4 right-6 size-5']]}>
           {!toGrade ? <Loader /> : toGrade.length === 0 ? (
-            <EmptyState icon={PartyPopper}>Semua jawaban sudah dinilai. Hebat!</EmptyState>
+            <EmptyState icon={PartyPopper}>{t('Semua jawaban sudah dinilai. Hebat!')}</EmptyState>
           ) : (
             <ul className="grid gap-2">
               {toGrade.map((c) => (
@@ -60,9 +61,9 @@ export default function StaffHomePage({ me }: { me: User }) {
                     <ClipboardCheck size={22} className="shrink-0 text-[#e8667f]" aria-hidden />
                     <span className="mr-auto min-w-0">
                       <span className="block truncate font-bold">{c.title}</span>
-                      <span className="text-xs text-muted-foreground">{c.submissionCount} jawaban masuk</span>
+                      <span className="text-xs text-muted-foreground">{t('{n} jawaban masuk', { n: c.submissionCount })}</span>
                     </span>
-                    <span className="shrink-0 rounded-full bg-card px-2.5 py-1 text-xs font-bold text-[#e8667f] shadow-sm">{c.pendingCount} belum dinilai</span>
+                    <span className="shrink-0 rounded-full bg-card px-2.5 py-1 text-xs font-bold text-[#e8667f] shadow-sm">{t('{n} belum dinilai', { n: c.pendingCount })}</span>
                   </a>
                 </li>
               ))}
@@ -70,10 +71,10 @@ export default function StaffHomePage({ me }: { me: User }) {
           )}
         </Section>
 
-        <Section id="tantanganku" title={isAdmin ? 'Tantangan Terbaru' : 'Tantanganku'} link={{ href: '#/challenges', label: 'Semua' }}
+        <Section id="tantanganku" title={isAdmin ? t('Tantangan Terbaru') : t('Tantanganku')} link={{ href: '#/challenges', label: t('Semua') }}
           sprinkles={[['note', 'top-6 right-[36%] size-5'], ['pinkflower', 'bottom-4 left-5 size-6']]}>
           {!mine ? <Loader /> : mine.length === 0 ? (
-            <EmptyState icon={Trophy}>Belum ada tantangan. <a href="#/challenges/new" className="font-semibold underline underline-offset-4">Buat yang pertama!</a></EmptyState>
+            <EmptyState icon={Trophy}>{t('Belum ada tantangan.')} <a href="#/challenges/new" className="font-semibold underline underline-offset-4">{t('Buat yang pertama!')}</a></EmptyState>
           ) : (
             <ul className="grid gap-2">
               {/* The API lists newest first */}
@@ -82,9 +83,9 @@ export default function StaffHomePage({ me }: { me: User }) {
                   <a href={`#/challenges/${c.id}`} className="flex items-center gap-3 rounded-2xl bg-sun/30 p-3 transition hover:bg-sun/50 motion-safe:hover:-translate-y-0.5">
                     <span className="mr-auto min-w-0">
                       <span className="block truncate font-bold">{c.title}</span>
-                      <span className="text-xs text-muted-foreground">{kelasLabel(c.kelas)} · {c.questionCount} soal</span>
+                      <span className="text-xs text-muted-foreground">{kelasLabel(c.kelas)} · {t('{n} soal', { n: c.questionCount })}</span>
                     </span>
-                    <span className="shrink-0 rounded-full bg-card px-2.5 py-1 text-xs font-bold shadow-sm">{c.submissionCount} mengumpulkan</span>
+                    <span className="shrink-0 rounded-full bg-card px-2.5 py-1 text-xs font-bold shadow-sm">{t('{n} mengumpulkan', { n: c.submissionCount })}</span>
                   </a>
                 </li>
               ))}
@@ -92,10 +93,10 @@ export default function StaffHomePage({ me }: { me: User }) {
           )}
         </Section>
 
-        <Section id="siswa" title="Siswa per Kelas" link={{ href: '#/users', label: 'Kelola akun' }}
+        <Section id="siswa" title={t('Siswa per Kelas')} link={{ href: '#/users', label: t('Kelola akun') }}
           sprinkles={[['bluestar', 'top-6 right-[38%] size-5'], ['sparkle', 'bottom-4 right-6 size-5']]}>
           {!students ? <Loader /> : students.length === 0 ? (
-            <EmptyState icon={Users}>Belum ada akun siswa.</EmptyState>
+            <EmptyState icon={Users}>{t('Belum ada akun siswa.')}</EmptyState>
           ) : <KelasList students={students} />}
         </Section>
 
@@ -148,9 +149,9 @@ function KelasList({ students }: { students: User[] }) {
     <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {rows.map(([kelas, count], i) => (
         <li key={kelas} className={cn('grid justify-items-center rounded-2xl p-3 text-center', KELAS_TINTS[i % KELAS_TINTS.length])}>
-          <span className="text-xs font-bold">Kelas {kelas}</span>
+          <span className="text-xs font-bold">{t('Kelas {k}', { k: kelas })}</span>
           <span className="font-heading text-2xl font-extrabold">{count}</span>
-          <span className="text-xs">siswa</span>
+          <span className="text-xs">{t('siswa')}</span>
         </li>
       ))}
     </ul>
@@ -162,15 +163,15 @@ function RecentKarya() {
   const { data } = useFetch<Post[]>('/posts')
   const photos = data?.filter((p) => p.hasImage).slice(0, 6)
   return (
-    <Section id="karya-terbaru" title="Karya Terbaru" link={{ href: '#/jelajah', label: 'Buka Jelajah' }}
+    <Section id="karya-terbaru" title={t('Karya Terbaru')} link={{ href: '#/jelajah', label: t('Buka Jelajah') }}
       sprinkles={[['heart', 'top-6 right-[40%] size-5'], ['flower', 'bottom-4 left-5 size-6']]}>
       {!photos ? <Loader /> : photos.length === 0 ? (
-        <EmptyState icon={Compass}>Belum ada foto karya dari siswa.</EmptyState>
+        <EmptyState icon={Compass}>{t('Belum ada foto karya dari siswa.')}</EmptyState>
       ) : (
         <ul className="grid grid-cols-3 gap-2">
           {photos.map((p) => (
             <li key={p.id}>
-              <a href="#/jelajah" aria-label={`Karya ${p.author.username}`} className="group relative block overflow-hidden rounded-2xl">
+              <a href="#/jelajah" aria-label={t('Karya {name}', { name: p.author.username })} className="group relative block overflow-hidden rounded-2xl">
                 <img src={postImageSrc(p.id)} alt="" loading="lazy" className="aspect-square w-full object-cover transition motion-safe:group-hover:scale-105" />
                 <span className="absolute inset-x-1 bottom-1 truncate rounded-full bg-card/90 px-2 py-0.5 text-center text-xs font-bold">{p.author.username}</span>
               </a>

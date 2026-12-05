@@ -3,6 +3,7 @@ import { DoodleArrow, SectionTitle, Sparkle, Star } from '../../components/Decor
 import { cn } from '../../lib/utils'
 import { journeySteps, paperCard } from './data'
 import Sprinkles from '../../components/Sprinkles'
+import { t } from '../../lib/i18n'
 
 // "Your Journey Starts Here" (How It Works): icon blobs with number badges joined by doodle arrows on desktop,
 // a vertical timeline on mobile
@@ -15,8 +16,8 @@ export default function JourneySection() {
       ]} />
       <div className="mx-auto grid max-w-6xl gap-10">
         <div className="grid gap-1">
-          <SectionTitle id="journey-title" className="text-3xl sm:text-4xl">Your Journey Starts Here</SectionTitle>
-          <p className="pl-9">Setiap langkah kecilmu berarti!</p>
+          <SectionTitle id="journey-title" className="text-3xl sm:text-4xl">{t('Perjalananmu Dimulai di Sini')}</SectionTitle>
+          <p className="pl-9">{t('Setiap langkah kecilmu berarti!')}</p>
         </div>
         <ol className="relative mx-auto grid w-full max-w-4xl gap-10 border-l-2 border-dashed border-primary/30 pl-10 md:grid-cols-3 md:gap-6 md:border-0 md:pl-0">
           {journeySteps.map((s, i) => (

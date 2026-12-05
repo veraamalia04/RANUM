@@ -24,6 +24,8 @@ public static class Api
         var users = api.MapGroup("/users").RequireAuthorization(Policies.Staff);
         users.MapGet("", UsersHandler.List);
         users.MapPost("", UsersHandler.Create);
+        users.MapPut("/{id:int}", UsersHandler.Update);
+        users.MapDelete("/{id:int}", UsersHandler.Delete);
 
         var challenges = api.MapGroup("/challenges").RequireAuthorization();
         challenges.MapGet("", ChallengesHandler.List);

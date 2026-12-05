@@ -14,6 +14,7 @@ import { useFetch } from '../lib/hooks'
 import { navigate } from '../lib/router'
 import PostComposer from './jelajah/PostComposer'
 import PostCard from './jelajah/PostCard'
+import { t } from '../lib/i18n'
 
 // The karya feed: a Siswa sees their kelas, their friends and the teachers; staff see everything (filterable by kelas).
 // The feed sits in the middle column with the RANUM mascot on both sides (MascotLayout).
@@ -25,23 +26,23 @@ export default function JelajahPage({ me, categories }: { me: User; categories: 
   const filter = (next: Category[]) => navigate(next.length ? `/jelajah?kategori=${next.join(',')}` : '/jelajah')
 
   return (
-    <MascotLayout left="Ayo bagikan karya terbaikmu hari ini!" right="Jangan lupa beri komentar yang baik, ya!">
+    <MascotLayout left={t('Ayo bagikan karya terbaikmu hari ini!')} right={t('Jangan lupa beri komentar yang baik, ya!')}>
       <div className="relative grid gap-5">
         <Flower className="absolute -top-2 right-2 size-8 text-sky" />
         <div className="grid gap-1">
-          <SectionTitle as="h1">Jelajah Karya</SectionTitle>
-          <p className="text-muted-foreground">Lihat ide seru dari teman-temanmu, lalu beri komentar yang menyemangati!</p>
+          <SectionTitle as="h1">{t('Jelajah Karya')}</SectionTitle>
+          <p className="text-muted-foreground">{t('Lihat ide seru dari teman-temanmu, lalu beri komentar yang menyemangati!')}</p>
         </div>
 
         <PostComposer me={me} onPosted={reload} />
 
-        <CategoryChips label="Filter kategori karya" value={categories} onChange={filter} allLabel="Semua" />
+        <CategoryChips label={t('Filter kategori karya')} value={categories} onChange={filter} allLabel={t('Semua')} />
 
         {me.role !== 'Siswa' && (
-          <Field label="Tampilkan kelas" inputIcon={GraduationCap}>
+          <Field label={t('Tampilkan kelas')} inputIcon={GraduationCap}>
             <NativeSelect value={kelas} onChange={(e) => setKelas(e.target.value)} className="w-full">
-              <NativeSelectOption value="">Semua kelas</NativeSelectOption>
-              {KELAS.map((k) => <NativeSelectOption key={k} value={k}>Kelas {k}</NativeSelectOption>)}
+              <NativeSelectOption value="">{t('Semua kelas')}</NativeSelectOption>
+              {KELAS.map((k) => <NativeSelectOption key={k} value={k}>{t('Kelas {k}', { k })}</NativeSelectOption>)}
             </NativeSelect>
           </Field>
         )}
@@ -49,7 +50,7 @@ export default function JelajahPage({ me, categories }: { me: User; categories: 
         <ErrorText error={error} />
         {!data ? <Loader /> : data.length === 0 ? (
           <EmptyState icon={Palette}>
-            {categories.length ? 'Belum ada karya di kategori ini.' : 'Belum ada karya di sini. Yuk unggah karya pertamamu!'}
+            {categories.length ? t('Belum ada karya di kategori ini.') : t('Belum ada karya di sini. Yuk unggah karya pertamamu!')}
           </EmptyState>
         ) : (
           <div className="grid gap-4">

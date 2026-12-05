@@ -22,6 +22,7 @@ import StaffHomePage from './pages/StaffHomePage'
 import TemanPage from './pages/TemanPage'
 import UserProfilePage from './pages/UserProfilePage'
 import UsersPage from './pages/UsersPage'
+import { t } from './lib/i18n'
 
 export default function App() {
   const [me, setMe] = useState<User | null>(null)
@@ -60,10 +61,10 @@ export default function App() {
       </div>
       {/* Mobile has the bottom nav instead */}
       <Footer className="hidden sm:block" links={[
-        { label: 'Beranda', href: '#/' },
-        { label: 'Tantangan', href: '#/challenges' },
-        { label: 'Jelajah', href: '#/jelajah' },
-        ...(me.role === 'Siswa' ? [{ label: 'Teman', href: '#/teman' }, { label: 'Portofolioku', href: '#/portfolio' }] : []),
+        { label: t('Beranda'), href: '#/' },
+        { label: t('Tantangan'), href: '#/challenges' },
+        { label: t('Jelajah'), href: '#/jelajah' },
+        ...(me.role === 'Siswa' ? [{ label: t('Teman'), href: '#/teman' }, { label: t('Portofolioku'), href: '#/portfolio' }] : []),
       ]} />
     </div>
   )

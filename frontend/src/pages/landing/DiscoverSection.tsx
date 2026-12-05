@@ -3,6 +3,7 @@ import { Flower, SectionTitle, Sparkle, Star } from '../../components/Decoration
 import { cn } from '../../lib/utils'
 import { paperCard, pillars } from './data'
 import Sprinkles from '../../components/Sprinkles'
+import { t } from '../../lib/i18n'
 
 // "A Little Space to Discover Yourself" (About)
 export default function DiscoverSection() {
@@ -18,10 +19,9 @@ export default function DiscoverSection() {
       <Sparkle className="absolute bottom-6 left-[38%] hidden size-6 text-sky md:block" />
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[2fr_3fr]">
         <div className="grid gap-4">
-          <SectionTitle id="about-title" className="text-3xl sm:text-4xl">A Little Space to Discover Yourself</SectionTitle>
+          <SectionTitle id="about-title" className="text-3xl sm:text-4xl">{t('Ruang Kecil untuk Mengenal Dirimu')}</SectionTitle>
           <p className="max-w-md text-base">
-            RANUM adalah ruang eksplorasi yang membantu anak mengenali minat, mengembangkan bakat, dan menunjukkan proses
-            pertumbuhan mereka melalui berbagai aktivitas dan karya.
+            {t('RANUM adalah ruang eksplorasi yang membantu anak mengenali minat, mengembangkan bakat, dan menunjukkan proses pertumbuhan mereka melalui berbagai aktivitas dan karya.')}
           </p>
         </div>
         <ul className="relative grid gap-4 sm:grid-cols-3">

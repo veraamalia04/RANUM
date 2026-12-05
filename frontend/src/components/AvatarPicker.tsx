@@ -4,6 +4,7 @@ import { useFetch } from '../lib/hooks'
 import { cn } from '../lib/utils'
 import ErrorText from './ErrorText'
 import Loader from './Loader'
+import { t } from '../lib/i18n'
 
 // "flying_rat.webp" -> "Flying rat"
 const labelOf = (name: string) => {
@@ -18,7 +19,7 @@ export default function AvatarPicker({ value, onChange }: { value: string; onCha
   if (!names) return <Loader />
 
   return (
-    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Pilih avatar">
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4" role="radiogroup" aria-label={t('Pilih avatar')}>
       {names.map((name) => (
         <button key={name} type="button" role="radio" aria-checked={value === name} onClick={() => onChange(name)}
           className={cn('relative flex flex-col items-center gap-1.5 rounded-lg border p-2 text-xs transition-colors hover:bg-muted',

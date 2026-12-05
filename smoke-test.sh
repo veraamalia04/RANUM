@@ -186,5 +186,34 @@ expect 200 siswa POST /challenges/2/submissions "{\"answers\":[{\"questionId\":$
 expect 404 siswa GET /challenges/2/draft
 expect 409 siswa PUT /challenges/2/draft '{"answers":[]}'
 
+# Kelas akun: staff edit and delete accounts (Guru only Siswa, Admin Guru and Siswa, nobody an Admin)
+expect 201 guru  POST /users '{"username":"edit1","password":"edit123","role":"Siswa","kelas":4}'
+expect 201 admin POST /users '{"username":"guru3","password":"guru123","role":"Guru"}'
+expect 200 edit1 POST /auth/login '{"username":"edit1","password":"edit123"}'
+expect 200 guru3 POST /auth/login '{"username":"guru3","password":"guru123"}'
+E=$(id_of edit1) G3=$(id_of guru3) A=$(id_of admin)
+expect 403 siswa PUT  /users/$E '{"username":"edit1","kelas":4}'
+expect 409 guru  PUT  /users/$E '{"username":"siswa1","kelas":4}'
+expect 400 guru  PUT  /users/$E '{"username":"edit1"}'
+expect 400 guru  PUT  /users/$E '{"username":"edit1","kelas":4,"password":"123"}'
+expect 200 guru  PUT  /users/$E '{"username":"edit1b","kelas":5,"password":"edited1"}'
+expect_body guru /users '"username":"edit1b"[^}]*"kelas":5'
+expect 401 anon2 POST /auth/login '{"username":"edit1","password":"edit123"}'
+expect 200 edit1 POST /auth/login '{"username":"edit1b","password":"edited1"}'
+expect 200 guru  PUT  /users/$E '{"username":"edit1b","kelas":5,"password":null}'
+expect 200 edit1 POST /auth/login '{"username":"edit1b","password":"edited1"}'
+expect 403 guru  PUT  /users/$G3 '{"username":"guru3x"}'
+expect 403 guru  DELETE /users/$G3
+expect 403 guru  DELETE /users/$A
+expect 403 admin PUT  /users/$A '{"username":"admin"}'
+expect 403 admin DELETE /users/$A
+expect 201 edit1 POST /posts '{"text":"karya edit1"}'
+expect 204 guru  DELETE /users/$E
+expect 404 guru  DELETE /users/$E
+expect 401 edit1 POST /auth/login '{"username":"edit1b","password":"edited1"}'
+if curl -s -b "$JAR/admin" "$API/posts" | grep -q 'karya edit1'; then echo "FAIL deleted user's karya still in feed"; fail=1; else echo "ok   deleted user's karya gone"; fi
+expect 200 admin PUT  /users/$G3 '{"username":"guru3x"}'
+expect 204 admin DELETE /users/$G3
+
 rm -rf "$JAR"
 exit $fail

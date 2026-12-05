@@ -3,6 +3,7 @@ import { CircleCheck, CircleX } from 'lucide-react'
 import { LETTERS, type Answer, type Question, type Submission } from '../../lib/challenge'
 import { choiceClass } from './choice'
 import QuestionCard from './QuestionCard'
+import { t } from '../../lib/i18n'
 
 // Read-only list of questions with the answer key; with a submission it also shows the student's answers and scores.
 // `renderGrade` lets the grading form put score inputs under each answer.
@@ -20,11 +21,11 @@ export default function AnswerReview({ questions, submission, renderGrade }: {
             {q.type === 'PilihanGanda' && <ChoiceReview q={q} picked={answer?.choiceIndex ?? null} />}
             {q.type === 'Essay' && answer?.text && <p className="rounded-lg bg-muted p-3 text-sm whitespace-pre-line">{answer.text}</p>}
             {q.type === 'Menggambar' && answer?.imageUrl && (
-              <img className="rounded-lg border" src={answer.imageUrl} alt={`Gambar jawaban soal ${i + 1}`} />
+              <img className="rounded-lg border" src={answer.imageUrl} alt={t('Gambar jawaban soal {n}', { n: i + 1 })} />
             )}
             {answer && (answer.score !== null || renderGrade) && (
               <div className="flex flex-wrap items-center gap-3 border-t pt-3 text-sm">
-                {answer.score !== null && <span className="text-muted-foreground">Nilai soal ini: <strong className="text-foreground">{answer.score}</strong></span>}
+                {answer.score !== null && <span className="text-muted-foreground">{t('Nilai soal ini:')} <strong className="text-foreground">{answer.score}</strong></span>}
                 {renderGrade?.(answer)}
               </div>
             )}
@@ -44,8 +45,8 @@ function ChoiceReview({ q, picked }: { q: Question; picked: number | null }) {
         return (
           <li key={i} className={choiceClass(correct ? 'correct' : wrongPick ? 'wrong' : null)}>
             <span className="font-semibold opacity-60">{LETTERS[i]}</span> {o}
-            {correct && <CircleCheck size={16} className="ml-auto shrink-0" aria-label="Jawaban benar" />}
-            {wrongPick && <CircleX size={16} className="ml-auto shrink-0" aria-label="Jawaban dipilih, salah" />}
+            {correct && <CircleCheck size={16} className="ml-auto shrink-0" aria-label={t('Jawaban benar')} />}
+            {wrongPick && <CircleX size={16} className="ml-auto shrink-0" aria-label={t('Jawaban dipilih, salah')} />}
           </li>
         )
       })}

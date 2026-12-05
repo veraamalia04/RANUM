@@ -5,6 +5,7 @@ import { Progress, ProgressLabel } from '../../components/ui/progress'
 import { cn } from '../../lib/utils'
 import { growthSkills, paperCard } from './data'
 import Sprinkles from '../../components/Sprinkles'
+import { t } from '../../lib/i18n'
 
 // "Show Your Growth": an example karya and progress card (static sample data)
 export default function GrowthSection() {
@@ -18,19 +19,19 @@ export default function GrowthSection() {
       ]} />
       <div className="mx-auto grid max-w-6xl gap-8">
         <div className="grid gap-1">
-          <SectionTitle id="growth-title" className="text-3xl sm:text-4xl">Show Your Growth</SectionTitle>
-          <p className="pl-9">Setiap karya adalah cerita tentang prosesmu.</p>
+          <SectionTitle id="growth-title" className="text-3xl sm:text-4xl">{t('Tunjukkan Pertumbuhanmu')}</SectionTitle>
+          <p className="pl-9">{t('Setiap karya adalah cerita tentang prosesmu.')}</p>
         </div>
         <div className="grid items-center gap-6 md:grid-cols-2">
           <div className="grid gap-3">
             <article className="flex flex-col gap-4 rounded-3xl border bg-card p-4 shadow-sm sm:flex-row sm:items-center">
-              <img src="/images/sample-drawing.jpg" alt="Contoh gambar pemandangan rumah di bukit buatan anak"
+              <img src="/images/sample-drawing.jpg" alt={t('Contoh gambar pemandangan rumah di bukit buatan anak')}
                 className="aspect-[4/3] w-full rounded-2xl object-cover sm:w-44" />
               <div className="grid justify-items-start gap-2">
-                <h3 className="text-lg font-extrabold">My First Digital Drawing</h3>
-                <p className="text-sm text-muted-foreground">Created by: Aulia</p>
-                <Badge className="bg-sun/50 text-foreground">Creative Exploration</Badge>
-                <Badge className="bg-mint text-foreground"><CheckCircle2 aria-hidden /> Completed</Badge>
+                <h3 className="text-lg font-extrabold">{t('Gambar Digital Pertamaku')}</h3>
+                <p className="text-sm text-muted-foreground">{t('Dibuat oleh: Aulia')}</p>
+                <Badge className="bg-sun/50 text-foreground">{t('Eksplorasi Kreatif')}</Badge>
+                <Badge className="bg-mint text-foreground"><CheckCircle2 aria-hidden /> {t('Selesai')}</Badge>
               </div>
             </article>
             <div className="flex justify-center gap-1.5" aria-hidden>
@@ -43,8 +44,8 @@ export default function GrowthSection() {
             <div className="flex items-start gap-3">
               <Sprout className="size-7 shrink-0 text-primary" aria-hidden />
               <div>
-                <h3 className="text-xl font-extrabold">My Progress</h3>
-                <p className="text-sm text-muted-foreground">Lihat pertumbuhanmu dari setiap aktivitas!</p>
+                <h3 className="text-xl font-extrabold">{t('Perkembanganku')}</h3>
+                <p className="text-sm text-muted-foreground">{t('Lihat pertumbuhanmu dari setiap aktivitas!')}</p>
               </div>
             </div>
             {growthSkills.map((s) => (

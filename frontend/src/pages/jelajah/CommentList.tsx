@@ -8,6 +8,7 @@ import { Input } from '../../components/ui/input'
 import { api, type Comment } from '../../lib/api'
 import { timeAgo } from '../../lib/dates'
 import { useAction, useFetch } from '../../lib/hooks'
+import { t } from '../../lib/i18n'
 
 // Only mounted once the comments are opened, so the feed doesn't fetch every post's comments
 export default function CommentList({ postId, onCountChange }: { postId: number; onCountChange: (count: number) => void }) {
@@ -26,7 +27,7 @@ export default function CommentList({ postId, onCountChange }: { postId: number;
   }
 
   async function remove(id: number) {
-    if (!confirm('Hapus komentar ini?')) return
+    if (!confirm(t('Hapus komentar ini?'))) return
     await run(() => api(`/posts/${postId}/comments/${id}`, 'DELETE').then(() => true))
     reload()
   }
@@ -35,12 +36,12 @@ export default function CommentList({ postId, onCountChange }: { postId: number;
     <div className="grid gap-3 border-t border-dashed pt-3">
       <ErrorText error={error || sendError} />
       {!data ? <Loader /> : data.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Belum ada komentar. Jadilah yang pertama!</p>
+        <p className="text-sm text-muted-foreground">{t('Belum ada komentar. Jadilah yang pertama!')}</p>
       ) : (
         <ul className="grid gap-2">
           {data.map((c) => (
             <li key={c.id} className="flex gap-2">
-              <a href={`#/users/${c.author.id}`} aria-label={`Profil ${c.author.username}`}><Avatar user={c.author} size={32} /></a>
+              <a href={`#/users/${c.author.id}`} aria-label={t('Profil {name}', { name: c.author.username })}><Avatar user={c.author} size={32} /></a>
               <div className="min-w-0 flex-1 rounded-2xl bg-card px-3 py-2">
                 <p className="text-xs">
                   <a href={`#/users/${c.author.id}`} className="font-bold hover:underline">{c.author.username}</a>
@@ -49,7 +50,7 @@ export default function CommentList({ postId, onCountChange }: { postId: number;
                 <p className="text-sm break-words whitespace-pre-line">{c.text}</p>
               </div>
               {c.canDelete && (
-                <Button variant="ghost" size="icon-sm" onClick={() => remove(c.id)} aria-label="Hapus komentar" title="Hapus komentar">
+                <Button variant="ghost" size="icon-sm" onClick={() => remove(c.id)} aria-label={t('Hapus komentar')} title={t('Hapus komentar')}>
                   <Trash2 />
                 </Button>
               )}
@@ -59,8 +60,8 @@ export default function CommentList({ postId, onCountChange }: { postId: number;
       )}
       <form onSubmit={send} className="flex gap-2">
         <Input value={text} onChange={(e) => setText(e.target.value)} required maxLength={500}
-          aria-label="Tulis komentar" placeholder="Tulis komentar yang baik..." className="rounded-full bg-card" />
-        <Button type="submit" size="icon" disabled={status === 'busy'} aria-label="Kirim komentar" title="Kirim komentar"><Send /></Button>
+          aria-label={t('Tulis komentar')} placeholder={t('Tulis komentar yang baik...')} className="rounded-full bg-card" />
+        <Button type="submit" size="icon" disabled={status === 'busy'} aria-label={t('Kirim komentar')} title={t('Kirim komentar')}><Send /></Button>
       </form>
     </div>
   )

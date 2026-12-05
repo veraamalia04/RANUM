@@ -2,6 +2,7 @@ import { Bush, Butterfly, Cloud, Flower, Hills, Rainbow, SunFace, Tree } from '.
 import Sprinkles from './Sprinkles'
 import { cn } from '../lib/utils'
 
+
 // The app's sky behind every signed-in page and the login page, like dashboard-sudah-login.jpeg: clouds, sun, flowers
 // and sprinkles at the sides. Fixed to the screen, so it stays put while the page scrolls over it.
 export default function Backdrop() {

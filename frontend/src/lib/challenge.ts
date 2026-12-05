@@ -1,12 +1,13 @@
 import { Brush, ListChecks, PenLine, type LucideIcon } from 'lucide-react'
 import type { Category } from './categories'
+import { t } from './i18n'
 
 export type QuestionType = 'PilihanGanda' | 'Essay' | 'Menggambar'
 
 export const QUESTION_TYPES: Record<QuestionType, { label: string; icon: LucideIcon; color: string }> = {
-  PilihanGanda: { label: 'Pilihan Ganda', icon: ListChecks, color: '#3fa7d6' },
-  Essay: { label: 'Essay', icon: PenLine, color: '#7c6cf2' },
-  Menggambar: { label: 'Menggambar', icon: Brush, color: '#ff5e3a' },
+  PilihanGanda: { label: t('Pilihan Ganda'), icon: ListChecks, color: '#3fa7d6' },
+  Essay: { label: t('Essay'), icon: PenLine, color: '#7c6cf2' },
+  Menggambar: { label: t('Menggambar'), icon: Brush, color: '#ff5e3a' },
 }
 
 export const LETTERS = 'ABCDEF'
@@ -48,7 +49,7 @@ type ChallengeBase = {
   accepted: boolean
 }
 
-export const kelasLabel = (kelas: number | null) => (kelas ? `Disarankan kelas ${kelas}` : 'Semua kelas')
+export const kelasLabel = (kelas: number | null) => (kelas ? t('Disarankan kelas {k}', { k: kelas }) : t('Semua kelas'))
 
 export const posterSrc = (id: number) => `/api/challenges/${id}/poster`
 

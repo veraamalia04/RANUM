@@ -17,6 +17,7 @@ import { MAIN_MASCOT, randomMascots } from '../lib/mascots'
 import { findMood } from '../lib/moods'
 import { cn } from '../lib/utils'
 import PortfolioGrid from './portfolio/PortfolioGrid'
+import { t } from '../lib/i18n'
 
 // Cream card each section sits in, like on Beranda
 const card = 'relative rounded-[2rem] bg-background/95 p-5 shadow-sm sm:p-6'
@@ -58,17 +59,17 @@ function Hero({ me }: { me: User }) {
           <div className="flex flex-wrap justify-center gap-1.5"><RoleChip user={me} /></div>
           {mood && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-card/90 px-3 py-1 text-sm font-bold shadow-sm">
-              <mood.icon size={18} style={{ color: mood.color }} aria-hidden /> Lagi {mood.label}!
+              <mood.icon size={18} style={{ color: mood.color }} aria-hidden /> {t('Lagi {mood}!', { mood: mood.label })}
             </span>
           )}
           {me.bio && <p className="max-w-sm -rotate-1 font-hand text-2xl leading-tight font-bold text-primary/90">“{me.bio}”</p>}
         </div>
         <div className="relative hidden h-32 w-24 shrink-0 sm:ml-auto sm:block">
-          <Mascot src={mascot} say={`Hai, ${me.username}!`} className="right-0 w-full" />
+          <Mascot src={mascot} say={t('Hai, {name}!', { name: me.username })} className="right-0 w-full" />
         </div>
       </div>
       <a href="#/settings" className={buttonVariants({ variant: 'sun', size: 'sm', className: 'absolute top-4 right-4 shadow-sm' })}>
-        <Settings aria-hidden /> Pengaturan
+        <Settings aria-hidden /> {t('Pengaturan')}
       </a>
     </section>
   )
@@ -81,19 +82,19 @@ function About({ me }: { me: User }) {
   return (
     <section aria-labelledby="tentang" className={`${card} grid gap-4`}>
       <Sprinkles items={[['star', 'top-6 right-[30%] size-5'], ['flower', 'top-5 right-6 size-6']]} />
-      <SectionTitle id="tentang">Tentang Aku</SectionTitle>
+      <SectionTitle id="tentang">{t('Tentang Aku')}</SectionTitle>
       <dl className="grid gap-3 sm:grid-cols-3">
-        <Tile icon={Palette} label="Bakat & hobi" className="bg-sun/40" iconClass="fill-sun text-peach">{me.bio}</Tile>
-        <Tile icon={MapPin} label="Tempat lahir" className="bg-sky/40" iconClass="fill-sky text-[#4a8fd6]">{me.birthPlace}</Tile>
-        <Tile icon={Cake} label="Tanggal lahir" className="bg-blush/35" iconClass="fill-blush text-[#e8667f]">
+        <Tile icon={Palette} label={t('Bakat & hobi')} className="bg-sun/40" iconClass="fill-sun text-peach">{me.bio}</Tile>
+        <Tile icon={MapPin} label={t('Tempat lahir')} className="bg-sky/40" iconClass="fill-sky text-[#4a8fd6]">{me.birthPlace}</Tile>
+        <Tile icon={Cake} label={t('Tanggal lahir')} className="bg-blush/35" iconClass="fill-blush text-[#e8667f]">
           {formatDate(birthDate)}
-          <span className="block text-sm font-semibold text-muted-foreground">{age} tahun</span>
+          <span className="block text-sm font-semibold text-muted-foreground">{t('{n} tahun', { n: age })}</span>
         </Tile>
       </dl>
       <p className="flex items-center justify-center gap-2 rounded-full bg-mint px-4 py-2 text-center font-heading font-bold">
         {daysLeft === 0
-          ? <><PartyPopper size={18} className="text-peach" aria-hidden /> Selamat ulang tahun ke-{age}! 🎉</>
-          : <><Cake size={18} className="text-peach" aria-hidden /> {daysLeft} hari lagi ulang tahun!</>}
+          ? <><PartyPopper size={18} className="text-peach" aria-hidden /> {t('Selamat ulang tahun ke-{n}! 🎉', { n: age })}</>
+          : <><Cake size={18} className="text-peach" aria-hidden /> {t('{n} hari lagi ulang tahun!', { n: daysLeft })}</>}
       </p>
     </section>
   )
@@ -117,14 +118,14 @@ function MyPortfolio({ me }: { me: User }) {
     <section aria-labelledby="portofolio" className={`${card} grid gap-4`}>
       <Sprinkles items={[['heart', 'top-6 left-[45%] size-5'], ['sparkle', 'bottom-4 right-6 size-5']]} />
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <SectionTitle id="portofolio">Portofolioku</SectionTitle>
+        <SectionTitle id="portofolio">{t('Portofolioku')}</SectionTitle>
         <a href="#/portfolio" className="inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline">
-          Kelola portofolio <ArrowRight size={16} aria-hidden />
+          {t('Kelola portofolio')} <ArrowRight size={16} aria-hidden />
         </a>
       </div>
       {!data ? <Loader /> : data.length === 0 ? (
         <EmptyState icon={Briefcase}>
-          Portofoliomu masih kosong. <a href="#/portfolio" className="font-semibold underline underline-offset-4">Unggah karya pertamamu!</a>
+          {t('Portofoliomu masih kosong.')} <a href="#/portfolio" className="font-semibold underline underline-offset-4">{t('Unggah karya pertamamu!')}</a>
         </EmptyState>
       ) : <PortfolioGrid items={data} onDeleted={reload} />}
     </section>
@@ -142,17 +143,17 @@ function Achievements() {
   return (
     <section aria-labelledby="prestasi" className={`${card} grid gap-4`}>
       <Sprinkles items={[['star', 'top-6 left-[48%] size-5'], ['bluestar', 'top-5 right-8 size-5']]} />
-      <SectionTitle id="prestasi">Prestasi Tantangan</SectionTitle>
+      <SectionTitle id="prestasi">{t('Prestasi Tantangan')}</SectionTitle>
       {results.length === 0 ? (
         <EmptyState icon={Trophy}>
-          Belum ada tantangan yang dinilai. Yuk kerjakan di menu <a href="#/challenges" className="font-semibold underline underline-offset-4">Tantangan</a>!
+          {t('Belum ada tantangan yang dinilai. Yuk kerjakan di menu')} <a href="#/challenges" className="font-semibold underline underline-offset-4">{t('Tantangan')}</a>!
         </EmptyState>
       ) : (
         <>
           <div className="grid grid-cols-3 gap-3">
-            <Stat icon={Trophy} value={results.length} label="tantangan selesai" className="bg-sun/45" iconClass="fill-sun text-[#e9a800]" />
-            <Stat icon={Sparkles} value={average} label="rata-rata nilai" className="bg-sky/40" iconClass="fill-sky text-[#4a8fd6]" />
-            <Stat icon={Medal} value={Math.max(...scores)} label="nilai tertinggi" className="bg-blush/35" iconClass="fill-blush text-[#e8667f]" />
+            <Stat icon={Trophy} value={results.length} label={t('tantangan selesai')} className="bg-sun/45" iconClass="fill-sun text-[#e9a800]" />
+            <Stat icon={Sparkles} value={average} label={t('rata-rata nilai')} className="bg-sky/40" iconClass="fill-sky text-[#4a8fd6]" />
+            <Stat icon={Medal} value={Math.max(...scores)} label={t('nilai tertinggi')} className="bg-blush/35" iconClass="fill-blush text-[#e8667f]" />
           </div>
           <ul className="grid gap-2">
             {results.map((r) => (

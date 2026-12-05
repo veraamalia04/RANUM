@@ -11,6 +11,7 @@ import { Input } from '../components/ui/input'
 import type { FriendSearchResult, Friends, FriendState, PublicProfile } from '../lib/api'
 import { useFetch } from '../lib/hooks'
 import FriendActions from './teman/FriendActions'
+import { t } from '../lib/i18n'
 
 type Tab = 'teman' | 'permintaan' | 'cari'
 
@@ -24,19 +25,19 @@ export default function TemanPage() {
     <div className="relative mx-auto grid max-w-3xl gap-5">
       <Flower className="absolute -top-2 right-4 size-8 text-blush" />
       <div className="grid gap-1">
-        <SectionTitle as="h1">Teman</SectionTitle>
-        <p className="text-muted-foreground">Berteman dengan siswa lain, supaya bisa saling melihat karya dan portofolio.</p>
+        <SectionTitle as="h1">{t('Teman')}</SectionTitle>
+        <p className="text-muted-foreground">{t('Berteman dengan siswa lain, supaya bisa saling melihat karya dan portofolio.')}</p>
       </div>
-      <Segmented label="Bagian" value={tab} onChange={setTab} options={[
-        { value: 'teman', label: 'Teman', icon: HeartHandshake },
-        { value: 'permintaan', label: requests ? `Permintaan (${requests})` : 'Permintaan', icon: Inbox },
-        { value: 'cari', label: 'Cari', icon: Search },
+      <Segmented label={t('Bagian')} value={tab} onChange={setTab} options={[
+        { value: 'teman', label: t('Teman'), icon: HeartHandshake },
+        { value: 'permintaan', label: requests ? t('Permintaan ({n})', { n: requests }) : t('Permintaan'), icon: Inbox },
+        { value: 'cari', label: t('Cari'), icon: Search },
       ]} />
       <ErrorText error={error} />
 
       {tab === 'cari' ? <FindFriends onChange={reload} /> : !data ? <Loader /> : tab === 'teman' ? (
         data.friends.length === 0 ? (
-          <EmptyState icon={Users}>Belum ada teman. Yuk cari di tab <b>Cari</b>!</EmptyState>
+          <EmptyState icon={Users}>{t('Belum ada teman. Yuk cari di tab')} <b>{t('Cari')}</b>!</EmptyState>
         ) : (
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
             {data.friends.map((u) => (
@@ -45,7 +46,7 @@ export default function TemanPage() {
                 <a href={`#/users/${u.id}`} className="grid justify-items-center gap-1.5 rounded-2xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
                   <Avatar user={u} size={72} />
                   <span className="font-bold">{u.username}</span>
-                  <span className="text-xs text-muted-foreground">Kelas {u.kelas}</span>
+                  <span className="text-xs text-muted-foreground">{t('Kelas {k}', { k: u.kelas })}</span>
                 </a>
                 <FriendActions userId={u.id} state="Friends" onChange={reload} />
               </li>
@@ -54,10 +55,10 @@ export default function TemanPage() {
         )
       ) : (
         <div className="grid gap-5">
-          <PeopleList title="Ingin berteman denganmu" people={data.incoming} state="Incoming" onChange={reload}
-            empty="Tidak ada permintaan baru." />
-          <PeopleList title="Permintaan terkirim" people={data.outgoing} state="Outgoing" onChange={reload}
-            empty="Kamu belum mengirim permintaan." />
+          <PeopleList title={t('Ingin berteman denganmu')} people={data.incoming} state="Incoming" onChange={reload}
+            empty={t('Tidak ada permintaan baru.')} />
+          <PeopleList title={t('Permintaan terkirim')} people={data.outgoing} state="Outgoing" onChange={reload}
+            empty={t('Kamu belum mengirim permintaan.')} />
         </div>
       )}
     </div>
@@ -97,14 +98,14 @@ function FindFriends({ onChange }: { onChange: () => void }) {
   return (
     <div className="grid gap-3">
       <form onSubmit={submit} className="flex gap-2">
-        <Input value={input} onChange={(e) => setInput(e.target.value)} aria-label="Cari username" placeholder="Cari username teman..."
+        <Input value={input} onChange={(e) => setInput(e.target.value)} aria-label={t('Cari username')} placeholder={t('Cari username teman...')}
           className="rounded-full bg-card" />
-        <Button type="submit"><Search aria-hidden /> Cari</Button>
+        <Button type="submit"><Search aria-hidden /> {t('Cari')}</Button>
       </form>
-      <p className="text-sm text-muted-foreground">{q ? `Hasil untuk “${q}”` : 'Teman sekelasmu'}</p>
+      <p className="text-sm text-muted-foreground">{q ? t('Hasil untuk “{q}”', { q }) : t('Teman sekelasmu')}</p>
       <ErrorText error={error} />
       {!data ? <Loader /> : data.length === 0 ? (
-        <EmptyState icon={UserRoundSearch}>Tidak ada siswa yang cocok.</EmptyState>
+        <EmptyState icon={UserRoundSearch}>{t('Tidak ada siswa yang cocok.')}</EmptyState>
       ) : (
         <ul className="grid gap-2">
           {data.map((r) => (
@@ -125,7 +126,7 @@ function PersonRow({ user, children }: { user: PublicProfile; children: ReactNod
         <Avatar user={user} size={44} />
         <span>
           <span className="block font-bold">{user.username}</span>
-          <span className="text-xs text-muted-foreground">Kelas {user.kelas}</span>
+          <span className="text-xs text-muted-foreground">{t('Kelas {k}', { k: user.kelas })}</span>
         </span>
       </a>
       {children}

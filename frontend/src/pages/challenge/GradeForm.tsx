@@ -11,6 +11,7 @@ import { api } from '../../lib/api'
 import type { Answer, ChallengeDetail, Submission } from '../../lib/challenge'
 import { useAction } from '../../lib/hooks'
 import AnswerReview from './AnswerReview'
+import { t } from '../../lib/i18n'
 
 const QUICK_SCORES = [50, 70, 85, 100]
 
@@ -48,7 +49,7 @@ export default function GradeForm({ challenge, submission, canGrade, onSaved }: 
   const renderGrade = (a: Answer) => needsManualGrade(a) && canGrade && (
     <div className="flex flex-wrap items-center gap-1.5">
       <label className="flex items-center gap-2 font-medium">
-        Nilai
+        {t('Nilai')}
         <Input type="number" min={1} max={100} required value={scores[a.id]} onChange={(e) => setScore(a.id, e.target.value)} className="w-20" />
       </label>
       {QUICK_SCORES.map((n) => (
@@ -64,18 +65,18 @@ export default function GradeForm({ challenge, submission, canGrade, onSaved }: 
       <AnswerReview questions={challenge.questions} submission={submission} renderGrade={renderGrade} />
       {canGrade ? (
         <>
-          <Field label="Catatan untuk siswa (opsional)" icon={MessageCircle}>
+          <Field label={t('Catatan untuk siswa (opsional)')} icon={MessageCircle}>
             <Textarea rows={2} maxLength={1000} value={feedback} onChange={(e) => setFeedback(e.target.value)}
-              placeholder="mis. Gambarnya keren, warnanya cerah sekali!" />
+              placeholder={t('mis. Gambarnya keren, warnanya cerah sekali!')} />
           </Field>
           <ErrorText error={error} />
           <div className="flex flex-wrap items-center gap-3">
-            <SubmitButton status={status} icon={Save}>Simpan nilai</SubmitButton>
-            {complete && <span className="flex items-center gap-2 text-sm text-muted-foreground">Nilai akhir: <ScoreBadge score={preview} /></span>}
+            <SubmitButton status={status} icon={Save}>{t('Simpan nilai')}</SubmitButton>
+            {complete && <span className="flex items-center gap-2 text-sm text-muted-foreground">{t('Nilai akhir:')} <ScoreBadge score={preview} /></span>}
           </div>
         </>
       ) : (
-        <p className="text-sm text-muted-foreground">Hanya guru pembuat challenge ini yang bisa memberi nilai.</p>
+        <p className="text-sm text-muted-foreground">{t('Hanya guru pembuat challenge ini yang bisa memberi nilai.')}</p>
       )}
     </form>
   )

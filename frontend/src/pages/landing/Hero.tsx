@@ -4,6 +4,7 @@ import { buttonVariants } from '../../components/ui/button'
 import { MAIN_MASCOT } from '../../lib/mascots'
 import Mascot from '../../components/Mascot'
 import Sprinkles from '../../components/Sprinkles'
+import { t } from '../../lib/i18n'
 
 // Sky scene (clouds, sun, rainbow, hills) that slides under the floating nav. Big crowned RANUM title on the left;
 // the mascot gang (sun with cap in front, orange friend and broccoli beside it) on the right, standing on the hills
@@ -47,7 +48,7 @@ export default function Hero() {
       <HotAirBalloon className="absolute top-[34%] left-[38%] hidden w-16 lg:block motion-safe:animate-drift" />
       <Kite className="absolute top-[46%] left-[49%] hidden w-12 rotate-12 lg:block motion-safe:animate-drift motion-safe:[animation-delay:-3.5s]" />
       <p className="absolute top-[60%] left-[32%] hidden -rotate-6 font-hand text-2xl leading-tight font-bold lg:block xl:text-3xl">
-        Big dreams start<br />with curiosity!
+        {t('Mimpi besar dimulai')}<br />{t('dari rasa ingin tahu!')}
       </p>
       <DoodleArrow className="absolute top-[64%] left-[44%] hidden w-12 rotate-[15deg] text-primary lg:block" />
       <Easel className="absolute bottom-6 left-[36%] hidden w-28 lg:block xl:w-36" />
@@ -66,17 +67,17 @@ export default function Hero() {
             <Crown className="absolute -top-7 -left-3 size-12 -rotate-12 fill-sun text-[#e9a800] sm:-top-9 sm:size-16" strokeWidth={1.5} aria-hidden />
             RANUM
           </h1>
-          <p className="max-w-sm -rotate-2 font-heading text-xl leading-snug font-bold sm:text-2xl">Ruang Eksplorasi Bakat dan Pengembangan Diri Anak</p>
-          <p className="-rotate-2 rounded-lg bg-sun px-4 py-1 font-heading text-2xl font-bold shadow-sm">Grow Into Yourself.</p>
+          <p className="max-w-sm -rotate-2 font-heading text-xl leading-snug font-bold sm:text-2xl">{t('Ruang Eksplorasi Bakat dan Pengembangan Diri Anak')}</p>
+          <p className="-rotate-2 rounded-lg bg-sun px-4 py-1 font-heading text-2xl font-bold shadow-sm">{t('Tumbuh Menjadi Dirimu Sendiri.')}</p>
           <a href="#/login" className={buttonVariants({ variant: 'sun', size: 'lg', className: 'mt-3 h-12 px-6 text-base' })}>
-            Start Exploring <ArrowRight aria-hidden />
+            {t('Mulai Menjelajah')} <ArrowRight aria-hidden />
           </a>
         </div>
 
         <div className="relative mx-auto h-72 w-full max-w-xl sm:h-96">
-          <Mascot src="/images/mascots/4.png" say="Ayo baca!" className="left-0 w-[30%]" delay={0.4} />
-          <Mascot src={MAIN_MASCOT} say="Halo, teman!" className="left-1/2 w-[55%] -translate-x-1/2" />
-          <Mascot src="/images/mascots/3.png" say="Yuk main!" className="right-0 w-[24%]" delay={0.9} />
+          <Mascot src="/images/mascots/4.png" say={t('Ayo baca!')} className="left-0 w-[30%]" delay={0.4} />
+          <Mascot src={MAIN_MASCOT} say={t('Halo, teman!')} className="left-1/2 w-[55%] -translate-x-1/2" />
+          <Mascot src="/images/mascots/3.png" say={t('Yuk main!')} className="right-0 w-[24%]" delay={0.9} />
         </div>
       </div>
     </section>

@@ -4,21 +4,23 @@ import { useFetch } from '../lib/hooks'
 import { navigate } from '../lib/router'
 import { cn } from '../lib/utils'
 import Avatar from './Avatar'
+import LangToggle from './LangToggle'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from './ui/dropdown-menu'
+import { t } from '../lib/i18n'
 
 // `short` fits the 5-item bottom nav on phones
 const SISWA_LINKS: { to: string; label: string; short?: string; icon: LucideIcon }[] = [
-  { to: '/', label: 'Beranda', icon: House },
-  { to: '/challenges', label: 'Tantangan', icon: Trophy },
-  { to: '/jelajah', label: 'Jelajah', icon: Compass },
-  { to: '/teman', label: 'Teman', icon: HeartHandshake },
-  { to: '/portfolio', label: 'Portofolioku', short: 'Portofolio', icon: Briefcase },
+  { to: '/', label: t('Beranda'), icon: House },
+  { to: '/challenges', label: t('Tantangan'), icon: Trophy },
+  { to: '/jelajah', label: t('Jelajah'), icon: Compass },
+  { to: '/teman', label: t('Teman'), icon: HeartHandshake },
+  { to: '/portfolio', label: t('Portofolioku'), short: t('Portofolio'), icon: Briefcase },
 ]
 const STAFF_LINKS: typeof SISWA_LINKS = [
-  { to: '/', label: 'Beranda', icon: House },
-  { to: '/challenges', label: 'Tantangan', icon: Trophy },
-  { to: '/jelajah', label: 'Jelajah', icon: Compass },
-  { to: '/users', label: 'Kelola Akun', icon: Users },
+  { to: '/', label: t('Beranda'), icon: House },
+  { to: '/challenges', label: t('Tantangan'), icon: Trophy },
+  { to: '/jelajah', label: t('Jelajah'), icon: Compass },
+  { to: '/users', label: t('Kelola Akun'), icon: Users },
 ]
 
 // Which nav item a route belongs to, e.g. #/challenges/3 highlights "Tantangan"
@@ -65,17 +67,18 @@ export default function TopBar({ me, route, showNav, onLogout }: {
             })}
           </nav>
         )}
+        <LangToggle className="ml-auto" />
         <DropdownMenu>
-          <DropdownMenuTrigger className="ml-auto flex items-center gap-2 rounded-full bg-sun/40 p-1 pr-2.5 transition-colors hover:bg-sun/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" aria-label="Menu akun">
+          <DropdownMenuTrigger className="flex items-center gap-2 rounded-full bg-sun/40 p-1 pr-2.5 transition-colors hover:bg-sun/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" aria-label={t('Menu akun')}>
             <Avatar user={me} size={38} />
             <span className="hidden max-w-28 truncate text-sm font-bold md:inline">{me.username}</span>
             <ChevronDown size={16} aria-hidden />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-44">
-            <DropdownMenuItem onClick={() => navigate('/profile')}><UserRound aria-hidden /> Profil</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate('/settings')}><Settings aria-hidden /> Pengaturan</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => navigate('/profile')}><UserRound aria-hidden /> {t('Profil')}</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => navigate('/settings')}><Settings aria-hidden /> {t('Pengaturan')}</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={onLogout}><LogOut aria-hidden /> Keluar</DropdownMenuItem>
+            <DropdownMenuItem onClick={onLogout}><LogOut aria-hidden /> {t('Keluar')}</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -90,7 +93,7 @@ function RequestCount() {
   if (!count) return null
   return (
     <span className="absolute top-0 right-1 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] leading-4 font-bold text-primary-foreground ring-2 ring-card sm:-top-1 sm:-right-1"
-      aria-label={`${count} permintaan pertemanan`}>
+      aria-label={t('{n} permintaan pertemanan', { n: count })}>
       {count}
     </span>
   )

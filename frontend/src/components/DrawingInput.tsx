@@ -1,22 +1,23 @@
 import { useEffect, useRef, useState, type ChangeEvent, type PointerEvent } from 'react'
-import { Brush, Eraser, ImageUp, RefreshCw, Upload } from 'lucide-react'
+import { Brush, Eraser, ImageUp, Pipette, RefreshCw, Upload } from 'lucide-react'
 import { resizeImage } from '../lib/image'
 import { cn } from '../lib/utils'
 import ErrorText from './ErrorText'
 import Segmented from './Segmented'
 import { Button, buttonVariants } from './ui/button'
+import { t } from '../lib/i18n'
 
 type Mode = 'draw' | 'upload'
 
 const COLORS = [
-  { value: '#3a2e1f', name: 'Cokelat tua' },
-  { value: '#e5484d', name: 'Merah' },
-  { value: '#ff8a00', name: 'Oranye' },
-  { value: '#ffc93c', name: 'Kuning' },
-  { value: '#2dbe60', name: 'Hijau' },
-  { value: '#3fa7d6', name: 'Biru' },
-  { value: '#7c6cf2', name: 'Ungu' },
-  { value: '#ffffff', name: 'Penghapus' },
+  { value: '#3a2e1f', name: t('Cokelat tua') },
+  { value: '#e5484d', name: t('Merah') },
+  { value: '#ff8a00', name: t('Oranye') },
+  { value: '#ffc93c', name: t('Kuning') },
+  { value: '#2dbe60', name: t('Hijau') },
+  { value: '#3fa7d6', name: t('Biru') },
+  { value: '#7c6cf2', name: t('Ungu') },
+  { value: '#ffffff', name: t('Penghapus') },
 ]
 const SIZES = [6, 14, 28]
 const W = 800
@@ -43,31 +44,31 @@ export default function DrawingInput({ value, onChange }: { value?: string; onCh
       onChange(await resizeImage(file, 1024))
       setError('')
     } catch {
-      setError('File itu bukan gambar yang bisa dibaca')
+      setError(t('File itu bukan gambar yang bisa dibaca'))
     }
   }
 
   return (
     <div className="grid gap-3">
-      <Segmented label="Cara menjawab" value={mode} onChange={switchMode} options={[
-        { value: 'draw', label: 'Gambar di sini', icon: Brush },
-        { value: 'upload', label: 'Upload foto', icon: ImageUp },
+      <Segmented label={t('Cara menjawab')} value={mode} onChange={switchMode} options={[
+        { value: 'draw', label: t('Gambar di sini'), icon: Brush },
+        { value: 'upload', label: t('Upload foto'), icon: ImageUp },
       ]} />
 
       {mode === 'draw' ? (
         <DrawingPad onChange={onChange} />
       ) : value ? (
         <div className="grid justify-items-start gap-2">
-          <img src={value} alt="Gambar yang kamu upload" className="max-h-80 rounded-lg border" />
+          <img src={value} alt={t('Gambar yang kamu upload')} className="max-h-80 rounded-lg border" />
           <label className={buttonVariants({ variant: 'outline' })}>
-            <RefreshCw aria-hidden /> Ganti foto
+            <RefreshCw aria-hidden /> {t('Ganti foto')}
             <input type="file" accept="image/*" onChange={pick} hidden />
           </label>
         </div>
       ) : (
         <label className="flex cursor-pointer flex-col items-center gap-2 rounded-lg border border-dashed p-8 text-sm text-muted-foreground hover:bg-muted/50">
           <Upload size={28} aria-hidden />
-          <span>Pilih foto gambarmu</span>
+          <span>{t('Pilih foto gambarmu')}</span>
           <input type="file" accept="image/*" onChange={pick} hidden />
         </label>
       )}
@@ -81,6 +82,7 @@ function DrawingPad({ onChange }: { onChange: (url: string | undefined) => void 
   const last = useRef<{ x: number; y: number } | null>(null)
   const [color, setColor] = useState(COLORS[0].value)
   const [size, setSize] = useState(SIZES[1])
+  const custom = !COLORS.some((c) => c.value === color)
 
   const ctx = () => canvasRef.current!.getContext('2d')!
 
@@ -124,27 +126,36 @@ function DrawingPad({ onChange }: { onChange: (url: string | undefined) => void 
 
   return (
     <div className="grid gap-3">
-      <canvas ref={canvasRef} width={W} height={H} aria-label="Kanvas gambar" className="w-full touch-none rounded-lg border bg-white"
+      <canvas ref={canvasRef} width={W} height={H} aria-label={t('Kanvas gambar')} className="w-full touch-none rounded-lg border bg-white"
         onPointerDown={down} onPointerMove={(e) => last.current && line(point(e))} onPointerUp={up} onPointerCancel={up} />
       <div className="flex flex-wrap items-center gap-4">
-        <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Warna">
-          {COLORS.map((c) => (
-            <button key={c.value} type="button" role="radio" aria-checked={color === c.value} aria-label={c.name} title={c.name}
-              className={swatch(color === c.value)} style={{ background: c.value }} onClick={() => setColor(c.value)}>
-              {c.name === 'Penghapus' && <Eraser size={14} aria-hidden />}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t('Warna')}>
+            {COLORS.map((c) => (
+              <button key={c.value} type="button" role="radio" aria-checked={color === c.value} aria-label={c.name} title={c.name}
+                className={swatch(color === c.value)} style={{ background: c.value }} onClick={() => setColor(c.value)}>
+                {c.value === '#ffffff' && <Eraser size={14} aria-hidden />}
+              </button>
+            ))}
+          </div>
+          {/* Any color: shows a rainbow until a custom color is picked */}
+          <label title={t('Warna lain')} className={cn(swatch(custom), 'relative cursor-pointer overflow-hidden focus-within:ring-2 focus-within:ring-ring')}
+            style={{ background: custom ? color : 'conic-gradient(#e5484d, #ffc93c, #2dbe60, #3fa7d6, #7c6cf2, #e5484d)' }}>
+            <Pipette size={14} aria-hidden className="text-white drop-shadow" />
+            <input type="color" value={color} onChange={(e) => setColor(e.target.value)} aria-label={t('Warna lain')}
+              className="absolute inset-0 size-full cursor-pointer opacity-0" />
+          </label>
         </div>
-        <div className="flex gap-1.5" role="radiogroup" aria-label="Ukuran kuas">
+        <div className="flex gap-1.5" role="radiogroup" aria-label={t('Ukuran kuas')}>
           {SIZES.map((s) => (
-            <button key={s} type="button" role="radio" aria-checked={size === s} aria-label={`Kuas ${s}`}
+            <button key={s} type="button" role="radio" aria-checked={size === s} aria-label={t('Kuas {n}', { n: s })}
               className={swatch(size === s)} onClick={() => setSize(s)}>
               <span className="rounded-full bg-foreground" style={{ width: s / 2 + 4, height: s / 2 + 4 }} />
             </button>
           ))}
         </div>
         <Button type="button" variant="outline" className="ml-auto" onClick={() => { clear(); onChange(undefined) }}>
-          <RefreshCw aria-hidden /> Mulai ulang
+          <RefreshCw aria-hidden /> {t('Mulai ulang')}
         </Button>
       </div>
     </div>

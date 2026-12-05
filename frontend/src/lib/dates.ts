@@ -1,9 +1,10 @@
+import { t, LOCALE } from './i18n'
 // Local yyyy-mm-dd; the backend re-checks, so a stale value after midnight is harmless
 export const TODAY = new Date().toLocaleDateString('sv-SE')
 
 export const formatDate = (isoDate: string) => {
   const [y, m, d] = isoDate.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+  return new Date(y, m - 1, d).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 // Age and days until the next birthday, from a yyyy-mm-dd string
@@ -18,13 +19,13 @@ export function birthdayInfo(birthDate: string) {
   return { age, daysLeft }
 }
 
-const relative = new Intl.RelativeTimeFormat('id-ID', { numeric: 'auto' })
+const relative = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' })
 
 // "5 menit yang lalu". The API sends UTC timestamps without a zone (SQLite drops it), so add the Z back.
 export function timeAgo(iso: string) {
   const date = new Date(/(Z|[+-]\d\d:\d\d)$/.test(iso) ? iso : `${iso}Z`)
   const minutes = Math.round((date.getTime() - Date.now()) / 60_000)
-  if (minutes > -1) return 'baru saja'
+  if (minutes > -1) return t('baru saja')
   if (minutes > -60) return relative.format(minutes, 'minute')
   if (minutes > -60 * 24) return relative.format(Math.round(minutes / 60), 'hour')
   if (minutes > -60 * 24 * 7) return relative.format(Math.round(minutes / 1440), 'day')

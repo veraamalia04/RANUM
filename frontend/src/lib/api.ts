@@ -1,4 +1,5 @@
 import type { Category } from './categories'
+import { translateError } from './i18n'
 
 export type Role = 'Siswa' | 'Guru' | 'Admin'
 
@@ -23,7 +24,7 @@ export const avatarUrl = (name: string) => `/api/avatars/${encodeURIComponent(na
 // Picks the most useful message from our { message } errors or ASP.NET validation problems
 function errorMessage(data: unknown, status: number) {
   const body = data as { message?: string; errors?: Record<string, string[]>; title?: string } | null
-  return body?.message ?? Object.values(body?.errors ?? {})[0]?.[0] ?? body?.title ?? `Error ${status}`
+  return translateError(body?.message ?? Object.values(body?.errors ?? {})[0]?.[0] ?? body?.title ?? `Error ${status}`)
 }
 
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {

@@ -44,4 +44,45 @@ public static class UsersHandler
         await db.SaveChangesAsync();
         return Results.Created($"/api/users/{user.Id}", UserResponse.From(user));
     }
+
+    public static async Task<IResult> Update(int id, UpdateUserRequest req, ClaimsPrincipal principal, AppDbContext db, IPasswordHasher<AppUser> hasher)
+    {
+        var user = await db.Users.FindAsync(id);
+        if (user is null)
+            return Results.NotFound();
+        if (!CanManage(user, principal))
+            return Results.Forbid();
+        if (user.Role == Role.Siswa && req.Kelas is null)
+            return ApiResults.BadRequest("Kelas wajib diisi untuk siswa");
+        if (await db.Users.AnyAsync(u => u.Username == req.Username && u.Id != id))
+            return ApiResults.Conflict("Username sudah dipakai");
+
+        user.Username = req.Username;
+        if (user.Role == Role.Siswa)
+            user.Kelas = req.Kelas;
+        if (!string.IsNullOrEmpty(req.Password))
+            user.PasswordHash = hasher.HashPassword(user, req.Password);
+        await db.SaveChangesAsync();
+        return Results.Ok(UserResponse.From(user));
+    }
+
+    // Everything the user owns goes with them (FK cascades); a guru's challenges take their submissions along
+    public static async Task<IResult> Delete(int id, ClaimsPrincipal principal, AppDbContext db)
+    {
+        var user = await db.Users.FindAsync(id);
+        if (user is null)
+            return Results.NotFound();
+        if (!CanManage(user, principal))
+            return Results.Forbid();
+
+        // ChallengeDraft has no FK to the student, so the cascade can't reach it
+        await db.ChallengeDrafts.Where(d => d.StudentId == id).ExecuteDeleteAsync();
+        db.Users.Remove(user);
+        await db.SaveChangesAsync();
+        return Results.NoContent();
+    }
+
+    // Same rule as Create: Admin manages Guru and Siswa, Guru only Siswa. Admins (and so yourself) are never managed here.
+    private static bool CanManage(AppUser user, ClaimsPrincipal principal) =>
+        principal.IsAdmin() ? user.Role != Role.Admin : user.Role == Role.Siswa;
 }

@@ -11,20 +11,21 @@ import { findMood } from '../lib/moods'
 import PostCard from './jelajah/PostCard'
 import PortfolioGrid from './portfolio/PortfolioGrid'
 import FriendActions from './teman/FriendActions'
+import { t } from '../lib/i18n'
 
 // Someone else's public profile: no birth date or place, plus their portfolio and karya.
 // The API answers 404 unless you are friends, classmates, or staff.
 export default function UserProfilePage({ id, me }: { id: number; me: User }) {
   const { data: user, error } = useFetch<PublicProfile>(`/users/${id}/profile`)
 
-  if (error) return <EmptyState icon={UserRoundX}>Profil ini tidak bisa dibuka. Kalian harus sekelas atau berteman dulu.</EmptyState>
+  if (error) return <EmptyState icon={UserRoundX}>{t('Profil ini tidak bisa dibuka. Kalian harus sekelas atau berteman dulu.')}</EmptyState>
   if (!user) return <Loader />
   const mood = findMood(user.mood)
   const showFriendship = me.role === 'Siswa' && user.role === 'Siswa' && user.id !== me.id
 
   return (
     <div className="mx-auto grid max-w-3xl gap-6">
-      <BackLink to="/teman">Teman</BackLink>
+      <BackLink to="/teman">{t('Teman')}</BackLink>
       <section className="relative flex flex-col items-center gap-4 overflow-hidden rounded-3xl border bg-sun/30 p-6 text-center sm:flex-row sm:text-left">
         <Flower className="absolute -top-2 -right-2 size-16 text-sky/70" />
         <Star className="absolute bottom-3 left-4 size-5 fill-sun text-peach" />
@@ -34,7 +35,7 @@ export default function UserProfilePage({ id, me }: { id: number; me: User }) {
           <RoleChip user={user} />
           {mood && (
             <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-              <mood.icon size={16} style={{ color: mood.color }} aria-hidden /> Lagi {mood.label}!
+              <mood.icon size={16} style={{ color: mood.color }} aria-hidden /> {t('Lagi {mood}!', { mood: mood.label })}
             </span>
           )}
           {user.bio && <p className="max-w-prose">{user.bio}</p>}
@@ -61,9 +62,9 @@ function Portfolio({ userId }: { userId: number }) {
   const { data, reload } = useFetch<PortfolioItem[]>(`/users/${userId}/portfolio`)
   return (
     <section className="grid gap-3" aria-labelledby="portfolio-title">
-      <SectionTitle id="portfolio-title">Portofolio</SectionTitle>
+      <SectionTitle id="portfolio-title">{t('Portofolio')}</SectionTitle>
       {!data ? <Loader /> : data.length === 0
-        ? <p className="text-muted-foreground">Portofolionya masih kosong.</p>
+        ? <p className="text-muted-foreground">{t('Portofolionya masih kosong.')}</p>
         : <PortfolioGrid items={data} onDeleted={reload} />}
     </section>
   )
@@ -73,8 +74,8 @@ function Karya({ userId }: { userId: number }) {
   const { data, reload } = useFetch<Post[]>(`/posts?authorId=${userId}`)
   return (
     <section className="grid gap-3" aria-labelledby="karya-title">
-      <SectionTitle id="karya-title">Karya</SectionTitle>
-      {!data ? <Loader /> : data.length === 0 ? <EmptyState icon={Palette}>Belum ada karya.</EmptyState> : (
+      <SectionTitle id="karya-title">{t('Karya')}</SectionTitle>
+      {!data ? <Loader /> : data.length === 0 ? <EmptyState icon={Palette}>{t('Belum ada karya.')}</EmptyState> : (
         <div className="grid gap-4">
           {data.map((p, i) => <PostCard key={p.id} post={p} index={i} onDeleted={reload} />)}
         </div>

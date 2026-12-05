@@ -11,17 +11,18 @@ import { useFetch } from '../lib/hooks'
 import AnswerForm from './challenge/AnswerForm'
 import MyResult from './challenge/MyResult'
 import TeacherView from './challenge/TeacherView'
+import { t } from '../lib/i18n'
 
 export default function ChallengeDetailPage({ id, me }: { id: number; me: User }) {
   const { data: challenge, error, reload } = useFetch<ChallengeDetail>(`/challenges/${id}`)
 
-  if (error) return <ErrorText error={error === 'Not Found' ? 'Challenge tidak ditemukan' : error} />
+  if (error) return <ErrorText error={error === 'Not Found' ? t('Challenge tidak ditemukan') : error} />
   if (!challenge) return <Loader />
 
   return (
-    <MascotLayout left="Kerjakan pelan-pelan, jawabanmu tersimpan otomatis!" right="Kamu hebat! Semangat terus, ya!">
+    <MascotLayout left={t('Kerjakan pelan-pelan, jawabanmu tersimpan otomatis!')} right={t('Kamu hebat! Semangat terus, ya!')}>
       <div className="grid gap-4">
-        <BackLink to="/challenges">Tantangan</BackLink>
+        <BackLink to="/challenges">{t('Tantangan')}</BackLink>
         {challenge.hasPoster && <img src={posterSrc(challenge.id)} alt={`Poster ${challenge.title}`} className="max-h-96 w-full rounded-3xl border object-cover" />}
         <header className="grid gap-2">
           <h1 className="text-3xl font-bold">{challenge.title}</h1>
@@ -29,8 +30,8 @@ export default function ChallengeDetailPage({ id, me }: { id: number; me: User }
           <div className="flex flex-wrap gap-1.5">
             {challenge.categories.map((c) => <Badge key={c}>{CATEGORIES[c].label}</Badge>)}
             <Badge variant="outline">{kelasLabel(challenge.kelas)}</Badge>
-            <Badge variant="outline">{challenge.questions.length} soal</Badge>
-            <Badge variant="outline">dari {challenge.createdBy}</Badge>
+            <Badge variant="outline">{t('{n} soal', { n: challenge.questions.length })}</Badge>
+            <Badge variant="outline">{t('dari {name}', { name: challenge.createdBy })}</Badge>
           </div>
         </header>
 

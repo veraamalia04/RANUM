@@ -1,4 +1,5 @@
 import { cn } from '../lib/utils'
+import { t } from '../lib/i18n'
 
 // A footer link is either a route (href) or an action, like scrolling to a landing section
 export type FooterLink = { label: string; href?: string; onClick?: () => void }
@@ -18,7 +19,7 @@ export default function Footer({ links, socials = [], className }: { links: Foot
       <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:grid-cols-[1fr_auto_auto_auto] sm:items-center">
         <div>
           <p className="font-heading text-3xl font-extrabold tracking-wide">RANUM</p>
-          <p className="text-sm text-background/85">Grow Into Yourself.</p>
+          <p className="text-sm text-background/85">{t('Tumbuh Menjadi Dirimu Sendiri.')}</p>
         </div>
         <nav aria-label="Menu footer" className="flex flex-wrap gap-x-3 gap-y-1">
           {links.map((l) => l.href

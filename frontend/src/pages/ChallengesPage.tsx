@@ -16,12 +16,13 @@ import { challengeStatus, kelasLabel, posterSrc, QUESTION_TYPES, type ChallengeS
 import { useAction, useFetch } from '../lib/hooks'
 import { navigate } from '../lib/router'
 import { cn } from '../lib/utils'
+import { t } from '../lib/i18n'
 
 const TABS: { value: ChallengeStatus; label: string; icon: typeof Rocket }[] = [
-  { value: 'baru', label: 'Baru', icon: Sparkles },
-  { value: 'dikerjakan', label: 'Dikerjakan', icon: PencilLine },
-  { value: 'menunggu', label: 'Menunggu nilai', icon: Hourglass },
-  { value: 'selesai', label: 'Selesai', icon: CheckCircle2 },
+  { value: 'baru', label: t('Baru'), icon: Sparkles },
+  { value: 'dikerjakan', label: t('Dikerjakan'), icon: PencilLine },
+  { value: 'menunggu', label: t('Menunggu nilai'), icon: Hourglass },
+  { value: 'selesai', label: t('Selesai'), icon: CheckCircle2 },
 ]
 
 // "Tantangan": for a Siswa every challenge (open to all kelas), split into tabs by status; staff manage and grade.
@@ -40,35 +41,35 @@ export default function ChallengesPage({ me, categories }: { me: User; categorie
   const canDelete = (c: ChallengeSummary) => me.role === 'Admin' || c.createdById === me.id
 
   async function remove(c: ChallengeSummary) {
-    if (!confirm(`Hapus challenge "${c.title}"? Semua jawaban siswa juga ikut terhapus.`)) return
+    if (!confirm(t('Hapus challenge "{title}"? Semua jawaban siswa juga ikut terhapus.', { title: c.title }))) return
     await run(() => api(`/challenges/${c.id}`, 'DELETE'))
     reload()
   }
 
   return (
-    <MascotLayout left="Pilih tantangan yang paling seru buatmu!" right="Selesaikan satu per satu, kamu pasti bisa!">
+    <MascotLayout left={t('Pilih tantangan yang paling seru buatmu!')} right={t('Selesaikan satu per satu, kamu pasti bisa!')}>
       <div className="grid gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="grid gap-1">
-            <SectionTitle as="h1">Tantangan</SectionTitle>
-            <p className="text-sm text-muted-foreground">{isSiswa ? 'Pilih tantangan baru, lanjutkan yang sedang dikerjakan, dan lihat nilaimu.' : 'Kelola tantangan dan nilai jawaban siswa.'}</p>
+            <SectionTitle as="h1">{t('Tantangan')}</SectionTitle>
+            <p className="text-sm text-muted-foreground">{isSiswa ? t('Pilih tantangan baru, lanjutkan yang sedang dikerjakan, dan lihat nilaimu.') : t('Kelola tantangan dan nilai jawaban siswa.')}</p>
           </div>
-          {!isSiswa && <a href="#/challenges/new" className={buttonVariants({ size: 'lg' })}><Plus aria-hidden /> Buat tantangan</a>}
+          {!isSiswa && <a href="#/challenges/new" className={buttonVariants({ size: 'lg' })}><Plus aria-hidden /> {t('Buat tantangan')}</a>}
         </div>
-        <CategoryChips label="Filter kategori tantangan" value={categories} onChange={filter} allLabel="Semua" />
+        <CategoryChips label={t('Filter kategori tantangan')} value={categories} onChange={filter} allLabel={t('Semua')} />
         {isSiswa && (
-          <Segmented label="Status tantangan" value={tab} onChange={setTab}
+          <Segmented label={t('Status tantangan')} value={tab} onChange={setTab}
             options={TABS.map((t) => ({ ...t, label: count(t.value) ? `${t.label} (${count(t.value)})` : t.label }))} />
         )}
         <ErrorText error={loadError || error} />
 
         {!items ? <Loader /> : items.length === 0 ? (
           <EmptyState icon={Rocket}>
-            {!isSiswa ? 'Belum ada tantangan. Yuk buat yang pertama!'
-              : tab === 'baru' ? 'Tidak ada tantangan baru. Hebat, semua sudah kamu ambil!'
-              : tab === 'dikerjakan' ? 'Tidak ada tantangan yang sedang dikerjakan. Pilih di tab Baru!'
-              : tab === 'menunggu' ? 'Tidak ada jawaban yang menunggu nilai.'
-              : 'Belum ada tantangan yang selesai dinilai.'}
+            {!isSiswa ? t('Belum ada tantangan. Yuk buat yang pertama!')
+              : tab === 'baru' ? t('Tidak ada tantangan baru. Hebat, semua sudah kamu ambil!')
+              : tab === 'dikerjakan' ? t('Tidak ada tantangan yang sedang dikerjakan. Pilih di tab Baru!')
+              : tab === 'menunggu' ? t('Tidak ada jawaban yang menunggu nilai.')
+              : t('Belum ada tantangan yang selesai dinilai.')}
           </EmptyState>
         ) : (
           <ul className="grid gap-4">
@@ -94,14 +95,14 @@ export default function ChallengesPage({ me, categories }: { me: User; categorie
                   <div className="flex flex-wrap gap-1.5">
                     {c.categories.map((x) => <Badge key={x} variant="outline" className="bg-card/70">{CATEGORIES[x].short}</Badge>)}
                     <Badge variant="outline">{kelasLabel(c.kelas)}</Badge>
-                    <Badge variant="outline">{c.questionCount} soal</Badge>
-                    {!isSiswa && <Badge variant="outline">oleh {c.createdBy}</Badge>}
+                    <Badge variant="outline">{t('{n} soal', { n: c.questionCount })}</Badge>
+                    {!isSiswa && <Badge variant="outline">{t('oleh {name}', { name: c.createdBy })}</Badge>}
                   </div>
                   <div className="mt-auto flex flex-wrap items-center gap-2 border-t pt-3">{isSiswa ? <SiswaStatus c={c} /> : <StaffStatus c={c} />}</div>
                 </a>
                 {!isSiswa && canDelete(c) && (
                   <Button variant="ghost" size="icon-sm" className="absolute top-3 right-3 bg-background/80 text-muted-foreground hover:text-destructive"
-                    onClick={() => remove(c)} aria-label={`Hapus ${c.title}`} title="Hapus">
+                    onClick={() => remove(c)} aria-label={t('Hapus {title}', { title: c.title })} title={t('Hapus')}>
                     <Trash2 />
                   </Button>
                 )}
@@ -116,19 +117,19 @@ export default function ChallengesPage({ me, categories }: { me: User; categorie
 
 function SiswaStatus({ c }: { c: ChallengeSummary }) {
   const status = challengeStatus(c)
-  if (status === 'baru') return <Badge variant="secondary"><Sparkles aria-hidden /> Baru · ketuk untuk mulai</Badge>
+  if (status === 'baru') return <Badge variant="secondary"><Sparkles aria-hidden /> {t('Baru · ketuk untuk mulai')}</Badge>
   if (status === 'dikerjakan') return c.hasDraft
-    ? <Badge><PencilLine aria-hidden /> Draft tersimpan · Lanjutkan</Badge>
-    : <Badge><Rocket aria-hidden /> Kerjakan!</Badge>
-  if (status === 'menunggu' || c.myScore === null) return <Badge variant="secondary"><Clock aria-hidden /> Menunggu nilai</Badge>
+    ? <Badge><PencilLine aria-hidden /> {t('Draft tersimpan · Lanjutkan')}</Badge>
+    : <Badge><Rocket aria-hidden /> {t('Kerjakan!')}</Badge>
+  if (status === 'menunggu' || c.myScore === null) return <Badge variant="secondary"><Clock aria-hidden /> {t('Menunggu nilai')}</Badge>
   return <ScoreBadge score={c.myScore} />
 }
 
 function StaffStatus({ c }: { c: ChallengeSummary }) {
   return (
     <>
-      <span className="flex items-center gap-1.5 text-sm text-muted-foreground"><Users size={14} aria-hidden /> {c.submissionCount} mengumpulkan</span>
-      {c.pendingCount > 0 && <Badge className="ml-auto">{c.pendingCount} perlu dinilai</Badge>}
+      <span className="flex items-center gap-1.5 text-sm text-muted-foreground"><Users size={14} aria-hidden /> {t('{n} mengumpulkan', { n: c.submissionCount })}</span>
+      {c.pendingCount > 0 && <Badge className="ml-auto">{t('{n} perlu dinilai', { n: c.pendingCount })}</Badge>}
     </>
   )
 }
