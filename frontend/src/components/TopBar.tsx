@@ -1,4 +1,4 @@
-import { Briefcase, ChevronDown, Compass, Crown, HeartHandshake, House, LogOut, Settings, Trophy, UserRound, Users, type LucideIcon } from 'lucide-react'
+import { BookOpen, Briefcase, ChevronDown, Compass, Crown, HeartHandshake, House, LogOut, Settings, Trophy, UserRound, Users, type LucideIcon } from 'lucide-react'
 import type { Friends, User } from '../lib/api'
 import { useFetch } from '../lib/hooks'
 import { navigate } from '../lib/router'
@@ -8,19 +8,22 @@ import LangToggle from './LangToggle'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from './ui/dropdown-menu'
 import { t } from '../lib/i18n'
 
-// `short` fits the 5-item bottom nav on phones
-const SISWA_LINKS: { to: string; label: string; short?: string; icon: LucideIcon }[] = [
+// `short` fits the 5-item bottom nav on phones. `desktop` links show from lg only (below that the avatar menu has them)
+// and only as an icon (label in title + sr-only): the header pill has no room for a 6th labeled link
+const SISWA_LINKS: { to: string; label: string; short?: string; icon: LucideIcon; desktop?: boolean }[] = [
   { to: '/', label: t('Beranda'), icon: House },
   { to: '/challenges', label: t('Tantangan'), icon: Trophy },
   { to: '/jelajah', label: t('Jelajah'), icon: Compass },
   { to: '/teman', label: t('Teman'), icon: HeartHandshake },
   { to: '/portfolio', label: t('Portofolioku'), short: t('Portofolio'), icon: Briefcase },
+  { to: '/panduan', label: t('Panduan'), icon: BookOpen, desktop: true },
 ]
 const STAFF_LINKS: typeof SISWA_LINKS = [
   { to: '/', label: t('Beranda'), icon: House },
   { to: '/challenges', label: t('Tantangan'), icon: Trophy },
   { to: '/jelajah', label: t('Jelajah'), icon: Compass },
   { to: '/users', label: t('Kelola Akun'), icon: Users },
+  { to: '/panduan', label: t('Panduan'), icon: BookOpen, desktop: true },
 ]
 
 // Which nav item a route belongs to, e.g. #/challenges/3 highlights "Tantangan"
@@ -55,12 +58,13 @@ export default function TopBar({ me, route, showNav, onLogout }: {
             {links.map((l) => {
               const on = active === l.to
               return (
-                <a key={l.to} href={`#${l.to}`} aria-current={on ? 'page' : undefined}
+                <a key={l.to} href={`#${l.to}`} aria-current={on ? 'page' : undefined} title={l.desktop ? l.label : undefined}
                   className={cn('relative flex flex-col items-center gap-0.5 rounded-full px-2.5 py-1.5 text-xs font-bold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm',
-                    on ? 'bg-sun text-primary shadow-sm sm:bg-primary sm:text-primary-foreground' : 'text-primary/70 hover:bg-sun/40 hover:text-primary')}>
-                  <l.icon size={18} aria-hidden className="sm:hidden lg:inline" />
+                    on ? 'bg-sun text-primary shadow-sm sm:bg-primary sm:text-primary-foreground' : 'text-primary/70 hover:bg-sun/40 hover:text-primary',
+                    l.desktop && 'hidden lg:flex')}>
+                  <l.icon size={18} aria-hidden className={l.desktop ? '' : 'sm:hidden lg:inline'} />
                   <span className="sm:hidden">{l.short ?? l.label}</span>
-                  <span className="hidden sm:inline">{l.label}</span>
+                  <span className={l.desktop ? 'sr-only' : 'hidden sm:inline'}>{l.label}</span>
                   {l.to === '/teman' && <RequestCount key={route} />}
                 </a>
               )
@@ -77,6 +81,7 @@ export default function TopBar({ me, route, showNav, onLogout }: {
           <DropdownMenuContent align="end" className="w-44">
             <DropdownMenuItem onClick={() => navigate('/profile')}><UserRound aria-hidden /> {t('Profil')}</DropdownMenuItem>
             <DropdownMenuItem onClick={() => navigate('/settings')}><Settings aria-hidden /> {t('Pengaturan')}</DropdownMenuItem>
+            <DropdownMenuItem className="lg:hidden" onClick={() => navigate('/panduan')}><BookOpen aria-hidden /> {t('Panduan')}</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={onLogout}><LogOut aria-hidden /> {t('Keluar')}</DropdownMenuItem>
           </DropdownMenuContent>

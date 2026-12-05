@@ -121,13 +121,14 @@ The login page shows one-click demo buttons in dev.
   - `PasswordForm`.
 - `pages/`: one `*Page.tsx` per route. Larger page parts live in a subfolder (`pages/challenge/`).
 - `App.tsx`: only loads the session, gates profile setup, and maps routes to pages (`renderPage`).
-- Routes: `#/`, `#/login`, `#/challenges`, `#/challenges/new`, `#/challenges/:id`, `#/jelajah`, `#/teman`, `#/portfolio`, `#/users/:id`, `#/profile`, `#/settings`, `#/users`. Navigation uses plain `<a href="#/...">`.
+- Routes: `#/`, `#/login`, `#/challenges`, `#/challenges/new`, `#/challenges/:id`, `#/jelajah`, `#/teman`, `#/portfolio`, `#/users/:id`, `#/profile`, `#/settings`, `#/users`, `#/panduan`. Navigation uses plain `<a href="#/...">`.
+  - Panduan (`#/panduan`, avatar dropdown and footer): `GuidePage` renders the user guide from `pages/guide/content.ts`. Its screenshots (`.jpg`) and step-by-step recordings (`.gif`, a photo with `gif: true`; its `.jpg` is the still for `prefers-reduced-motion`) are in `backend/Data/GuidancePhotos/`, served only to signed-in users by `GET /api/guide/{name}` (not static files). Retake them when the UI changes.
   - Mascot pages: `#/jelajah` and `#/challenges*` (except `/new`) wrap their content in `components/MascotLayout` (a centered `max-w-2xl` column; from `xl` six random mascots, three per side, with a handwritten note sit sticky beside it). `App` gives those routes a wider `max-w-7xl` container.
   - Query strings: `parseRoute()` in `lib/router.ts` splits `#/jelajah?kategori=Seni,Musik`; `App` matches on the path only and keys `<main>` by path, so changing a filter doesn't remount the page. Category filters on Jelajah and Tantangan live in `?kategori=`.
   - Signed out: `LandingPage` (sections in `pages/landing/`, content arrays in `landing/data.ts`) for every route except `#/login`. Its nav scrolls with `scrollIntoView`; never use `#id` anchors, the hash router would read them as routes.
   - Beranda (`#/`): `HomePage` is the Siswa dashboard from `dashboard-sudah-login.jpeg`; Guru/Admin get `StaffHomePage` (quick actions, counts, answers waiting for a grade, own challenges, students per kelas, newest karya), which reuses `HomePage`'s exported `Hero`.
   - The Tailwind Vite plugin in dev may not pick up classes from a newly created file; restart `npm run dev` if new classes don't apply.
-  - Siswa nav: Beranda, Tantangan, Jelajah, Teman, Portofolioku (`short` label "Portofolio" in the 5-item bottom bar). Staff nav: Beranda, Tantangan, Jelajah, Kelola Akun. Profil, Pengaturan and Keluar live in the avatar dropdown.
+  - Siswa nav: Beranda, Tantangan, Jelajah, Teman, Portofolioku (`short` label "Portofolio" in the 5-item bottom bar). Staff nav: Beranda, Tantangan, Jelajah, Kelola Akun. Panduan is the last nav item from `lg` up, icon only (no room for a 6th label); below `lg` it moves to the avatar dropdown, which also holds Profil, Pengaturan and Keluar.
   - `#/users` and `#/challenges/new` are only for Guru/Admin; `#/teman` and `#/portfolio` only for Siswa.
 - Icons come only from `lucide-react`.
 - Mascot images live in `public/images/mascots/` (`1.png`–`4.png`, `main.png` = the sun with the graduation cap); `lib/mascots.ts` lists them (`MASCOTS`, `MAIN_MASCOT`, `randomMascots`). Add a file there and to that list to use a new one. The landing page follows `landing-page-belum-login.jpeg`.

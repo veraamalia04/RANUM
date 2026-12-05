@@ -10,6 +10,7 @@ import { navigate, parseRoute, useHashRoute } from './lib/router'
 import ChallengeDetailPage from './pages/ChallengeDetailPage'
 import ChallengeFormPage from './pages/ChallengeFormPage'
 import ChallengesPage from './pages/ChallengesPage'
+import GuidePage from './pages/GuidePage'
 import HomePage from './pages/HomePage'
 import JelajahPage from './pages/JelajahPage'
 import LandingPage from './pages/LandingPage'
@@ -65,6 +66,7 @@ export default function App() {
         { label: t('Tantangan'), href: '#/challenges' },
         { label: t('Jelajah'), href: '#/jelajah' },
         ...(me.role === 'Siswa' ? [{ label: t('Teman'), href: '#/teman' }, { label: t('Portofolioku'), href: '#/portfolio' }] : []),
+        { label: t('Panduan'), href: '#/panduan' },
       ]} />
     </div>
   )
@@ -78,6 +80,8 @@ function renderPage(route: string, query: URLSearchParams, me: User, setMe: (use
   switch (true) {
     case route === '/profile':
       return me.profileComplete ? <ProfilePage me={me} /> : <ProfileSetupPage me={me} onSaved={setMe} />
+    case route === '/panduan':
+      return <GuidePage me={me} />
     case route === '/settings':
       return <SettingsPage me={me} onSaved={setMe} />
     case route === '/users' && isStaff:

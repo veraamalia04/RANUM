@@ -20,6 +20,7 @@ public static class Api
 
         // The image files themselves are served as static files from /api/avatars/{name} (see Program.cs)
         api.MapGet("/avatars", ProfileHandler.Avatars).RequireAuthorization();
+        api.MapGet("/guide/{name}", GuideHandler.Photo).RequireAuthorization();
 
         var users = api.MapGroup("/users").RequireAuthorization(Policies.Staff);
         users.MapGet("", UsersHandler.List);
